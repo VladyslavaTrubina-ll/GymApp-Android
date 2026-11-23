@@ -5,4 +5,11 @@
     <string name="nombre_pantalla">Nombre_Pantalla</string>
     <string name="workouts">WORKOUTS</string>
     <string name="userlevel">Level: 0 </string>
+    <string name="WorkoutFiler_All">Todos</string>
+    <string name="WorkoutFiler_Completed">Completados</string>
+    <string name="allLevels">Todos</string>
+    <string name="l0_txt">Nivel 0</string>
+    <string name="l1_txt">Nivel 1</string>
+    <string name="l2_txt">Nivel 2</string>
+    <string name="l3_txt">Nivel 3</string>
 </resources>
