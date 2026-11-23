@@ -1,17 +1,35 @@
+# Built application files
+*.apk
+*.aar
+*.ap_
+*.aab
+*.dex
+
+# Java class files
+*.class
+
+# Generated build files & caches
+build/
+.gradle/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Android Studio / IntelliJ project files
+.idea/
 *.iml
-.gradle
-/local.properties
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
-.DS_Store
-/build
-/captures
-.externalNativeBuild
-.cxx
+
+# Keystore & secret files (DANGER: never commit private keys!)
+*.jks
+*.keystore
+
+# Local configuration (SDK path, local properties)
 local.properties
-.idea/caches
-.idea/libraries
+
+# Log & Heap dump files
+*.log
+*.hprof
+
+# OS generated files
+.DS_Store
+Thumbs.db
