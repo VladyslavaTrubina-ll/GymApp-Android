@@ -18,7 +18,15 @@ class MainActivity : AppCompatActivity() {
             insets
         }
 
-        // Cambio de titulo en header
+        // Ocultamos el arrow back(para volver)
+        val header = findViewById<View>(R.id.header)
+        val titleTextView = header.findViewById<android.widget.TextView>(R.id.backArrow)
+        titleTextView.visibility = View.GONE // Oculta la flecha
+
+        // Cambio de titulo en subheader
+        val subheader = findViewById<android.view.View>(R.id.subheader)
+        val screenTitle_titleTextView = subheader.findViewById<android.widget.TextView>(R.id.nombrePantalla)
+        screenTitle_titleTextView.text=getString(R.string.workouts)
 
 
 

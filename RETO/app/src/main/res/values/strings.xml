@@ -3,6 +3,6 @@
     <string name="logo">LOGO</string>
     <string name="backArrow"><![CDATA[<]]></string>
     <string name="nombre_pantalla">Nombre_Pantalla</string>
-    <string name="Workouts">Workouts</string>
-    <string name="userlevel">userLevel</string>
+    <string name="workouts">WORKOUTS</string>
+    <string name="userlevel">Level: 0 </string>
 </resources>
