@@ -7,6 +7,7 @@ import androidx.room.PrimaryKey
 @Entity(tableName = "t_user")
 data class User(
     @PrimaryKey(autoGenerate = true) var idUser: Int,
+    @ColumnInfo(defaultValue = "NoAsignado")
     var userName: String,
     var password: String,
     var email: String,
