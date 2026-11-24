@@ -15,11 +15,11 @@ interface UserDao {
     suspend fun deleteUser(user: User)
     @Query("SELECT * FROM t_user")
     suspend fun getAllUsers(): List<User>
-    @Query( "INSERT INTO t_user (userName, password,email) VALUES (:userName, :password, :email)")
-    suspend fun registerUserInit(userName: String, password: String, email: String)
+    @Query( "INSERT INTO t_user (nombre, apellidos, email, password, fechaNacimiento) VALUES (:nombre, :apellidos, :email, :password, :fechaNacimiento)")
+    suspend fun registerUserInit(nombre: String, apellidos: String, email: String, password: String, fechaNacimiento: String)
     @Query("SELECT * FROM t_user WHERE email = :email") // este metodo se llamaria en el login
     suspend fun getUserByEmail(email: String): User?
-    @Query("INSERT INTO t_user(nombre, apellidos, fechaNacimiento, fotoUser, password) VALUES (:nombre, :apellidos, :fechaNacimiento, :fotoUser, :password)")
-    suspend fun editUser(nombre: String, apellidos: String, fechaNacimiento: String, tipoUsuario: String, fotoUser: String, password: String)
+    @Query("INSERT INTO t_user(userName, nombre, apellidos, fechaNacimiento, fotoUser, password) VALUES (:userName, :nombre, :apellidos, :fechaNacimiento, :fotoUser, :password)")
+    suspend fun editUser(userName: String, nombre: String, apellidos: String, fechaNacimiento: String, tipoUsuario: String, fotoUser: String, password: String)
 }
 
