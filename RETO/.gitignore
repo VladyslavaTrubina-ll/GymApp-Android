@@ -1,0 +1,35 @@
+# Built application files
+*.apk
+*.aar
+*.ap_
+*.aab
+*.dex
+
+# Java class files
+*.class
+
+# Generated build files & caches
+build/
+.gradle/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Android Studio / IntelliJ project files
+.idea/
+*.iml
+
+# Keystore & secret files (DANGER: never commit private keys!)
+*.jks
+*.keystore
+
+# Local configuration (SDK path, local properties)
+local.properties
+
+# Log & Heap dump files
+*.log
+*.hprof
+
+# OS generated files
+.DS_Store
+Thumbs.db

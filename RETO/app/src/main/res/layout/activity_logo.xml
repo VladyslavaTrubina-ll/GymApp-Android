@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F9F8F6">
+
+    <!-- Contenedor ImageView centrado para mostrar la animación por fotogramas (foto1 - foto5) definida en logo_animation.xml -->
+    <ImageView
+        android:id="@+id/imgLogo"
+        android:layout_width="356dp"
+        android:layout_height="283dp"
+        android:background="@drawable/logo_animation"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Dentro de activity_logo.xml se ubica un componente ImageView
+    encargado de mostrar la animación por fotogramas (logo_animation),
+    compuesta por las 5 imágenes (foto1 - foto5). Dado que la secuencia
+    ya está configurada en logo_animation.xml, basta con vincular este recurso
+    como fondo (android:background) o fuente (android:src) del ImageView. -->
+</androidx.constraintlayout.widget.ConstraintLayout>
