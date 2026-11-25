@@ -49,8 +49,8 @@ class LogoActivity : AppCompatActivity() {
             // Se configura un retraso de 1500 ms (1.5 segundos) antes de cambiar de pantalla.
             Handler(Looper.getMainLooper()).postDelayed({
 
-                // Crea la intención (Intent) para abrir la pantalla principal
-                val intent = Intent(this, MainActivity::class.java)
+                // Crea la intención (Intent) para abrir la pantalla de Login
+                val intent = Intent(this, Login::class.java)
                 startActivity(intent)
 
                 // Cierra SplashActivity para evitar que el usuario vuelva a ella al pulsar "Atrás"
