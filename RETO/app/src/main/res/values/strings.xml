@@ -1,8 +1,32 @@
 <resources>
+    <!--Strings del activity login-->
     <string name="app_name">GymApp</string>
     <string name="logo">LOGO</string>
     <string name="backArrow"><![CDATA[<]]></string>
     <string name="nombre_pantalla">Nombre_Pantalla</string>
     <string name="workouts">WORKOUTS</string>
     <string name="userlevel">Level: 0 </string>
+    <string name="aceptar">Aceptar</string>
+    <string name="registrarse">Registrarse</string>
+    <string name="recuerdame">Recuerdame</string>
+    <string name="el_logo_de_nuestra_aplicacion">El logo de nuestra aplicacion</string>
+    <string name="contrase_a">Contraseña</string>
+    <string name="correo">Correo</string>
+    <string name="login">Login</string>
+    <string name="cliente">Cliente</string>
+    <string name="logo_de_nuestra_aplicacion">Logo de nuestra aplicacion</string>
+    <string name="nombre">Nombre</string>
+    <string name="registro">Registro</string>
+
+    <!--Strings del activity registro-->
+    <string name="logo_de_la_aplicaci_n">Logo de la aplicación</string>
+    <string name="foto_de_perfil">Foto de perfil</string>
+    <string name="a_adir_foto_de_perfil_opcional">Añadir foto de perfil (opcional)</string>
+    <string name="nombre_de_usuario">Nombre de usuario</string>
+    <string name="apellidos">Apellidos</string>
+    <string name="fecha_de_nacimiento">Fecha de nacimiento</string>
+    <string name="correo_electr_nico">Correo electrónico</string>
+    <string name="confirmar_contrase_a">Confirmar contraseña</string>
+    <string name="registrar">Registrar</string>
+    <string name="ya_tienes_una_cuenta_inicia_sesi_n">¿Ya tienes una cuenta? Inicia sesión</string>
 </resources>
