@@ -20,7 +20,7 @@ data class User(
     @ColumnInfo(defaultValue = "NoAsignado")
     var tipoUsuario: String,
     @ColumnInfo(defaultValue = "NoAsignado")
-    var nivel: String,
+    var nivel: Int,
     @ColumnInfo(defaultValue = "NoAsignado")
     var fotoUser: String,
 
