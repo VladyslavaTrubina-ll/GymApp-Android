@@ -8,7 +8,7 @@ import com.example.gymapp.data.entity.Workout
 
 interface WorkoutDao {
     @Insert
-    suspend fun insertWorkout(workout: Workout)
+    suspend fun insertWorkout(workout: Workout): Long // devuelve el id del workout insertado
     @Update
     suspend fun updateWorkout(workout: Workout)
     @Delete
