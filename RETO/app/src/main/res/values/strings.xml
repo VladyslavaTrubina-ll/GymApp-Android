@@ -1,6 +1,11 @@
 <resources>
     <!--Strings del activity login-->
     <string name="app_name">GymApp</string>
+    <string name="logo">LOGO</string>
+    <string name="backArrow"><![CDATA[<]]></string>
+    <string name="nombre_pantalla">Nombre_Pantalla</string>
+    <string name="workouts">WORKOUTS</string>
+    <string name="userlevel">Level: 0 </string>
     <string name="aceptar">Aceptar</string>
     <string name="registrarse">Registrarse</string>
     <string name="recuerdame">Recuerdame</string>
