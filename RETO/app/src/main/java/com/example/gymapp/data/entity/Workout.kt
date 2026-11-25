@@ -8,7 +8,7 @@ data class Workout(
     @PrimaryKey (autoGenerate = true) var idWorkout: Int,
     var nombre: String,
     var descripcion: String,
-    var nivel: Int,
+    var nivel: String,
     var videoUrl: String,
     var fotoUrl: String
 )
