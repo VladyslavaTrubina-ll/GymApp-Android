@@ -14,7 +14,8 @@ import androidx.room.PrimaryKey
                         indices = [Index(value = ["idWorkout"])]
                     ) // se declara la foreign key aqui para establecer la relacion entre las tablas
 data class Exercise(
-    @PrimaryKey (autoGenerate = true) var idExercise: Int,
+    @PrimaryKey(autoGenerate = true) var idExercise: Int,
+    var idWorkout: Int,
     var nombre: String,
     var descripcion: String,
     var tipo: String,
