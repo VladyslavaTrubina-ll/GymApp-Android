@@ -16,9 +16,9 @@
     <string name="cliente">Cliente</string>
     <string name="logo_de_nuestra_aplicacion">Logo de nuestra aplicacion</string>
     <string name="nombre">Nombre</string>
-    <string name="registro">Registro</string>
 
     <!--Strings del activity registro-->
+    <string name="registro">Registro</string>
     <string name="logo_de_la_aplicaci_n">Logo de la aplicación</string>
     <string name="foto_de_perfil">Foto de perfil</string>
     <string name="a_adir_foto_de_perfil_opcional">Añadir foto de perfil (opcional)</string>
