@@ -3,29 +3,25 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="#F1EFE7">
+
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:background="#F1EFE7"
         android:orientation="vertical"
         android:padding="16dp">
 
         <TextView
             android:id="@+id/txtRegistro"
             android:layout_width="147dp"
-            android:layout_height="56dp"
+            android:layout_height="37dp"
             android:layout_gravity="center"
             android:text="@string/registro"
+            android:textAlignment="center"
             android:textSize="24sp"
             tools:ignore="TextSizeCheck,VisualLintSystemUi" />
-
-        <ImageView
-            android:id="@+id/imgLogo"
-            android:layout_width="125dp"
-            android:layout_height="110dp"
-            android:layout_gravity="center"
-            android:contentDescription="@string/logo_de_la_aplicaci_n"
-            android:src="@android:drawable/btn_dialog" />
 
         <ImageView
             android:id="@+id/imgFotoPerfil"
@@ -39,7 +35,9 @@
             android:id="@+id/btnAnadirFoto"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:backgroundTint="#0E3B62"
             android:text="@string/a_adir_foto_de_perfil_opcional"
+            android:textColor="#9DA57F"
             tools:ignore="VisualLintButtonSize" />
 
         <EditText
@@ -123,8 +121,11 @@
             android:id="@+id/btnRegistrar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:backgroundTint="#0E3B62"
             android:text="@string/registrar"
+            android:textColor="#9DA57F"
             tools:ignore="VisualLintButtonSize" />
+
         <TextView
             android:id="@+id/txtIniciarSesion"
             android:layout_width="wrap_content"
