@@ -90,7 +90,7 @@ class MainActivity : AppCompatActivity() {
                 "García",
                 "15/05/2002",
                 "Usuario",
-                0,
+                "Nivel 0",
                 ""
             ),
 
@@ -103,7 +103,7 @@ class MainActivity : AppCompatActivity() {
                 "Martínez",
                 "20/08/1999",
                 "Usuario",
-                1,
+                "Nivel 1",
                 ""
             ),
 
@@ -116,7 +116,7 @@ class MainActivity : AppCompatActivity() {
                 "Rodríguez",
                 "10/03/1995",
                 "Usuario",
-                2,
+                "Nivel 2",
                 ""
             ),
 
@@ -129,7 +129,7 @@ class MainActivity : AppCompatActivity() {
                 "Fernández",
                 "12/06/1998",
                 "Usuario",
-                3,
+                "Nivel 3",
                 ""
             )
         )
@@ -195,7 +195,7 @@ class MainActivity : AppCompatActivity() {
             idWorkout = 0,
             nombre = "Movilidad matinal",
             descripcion = "Rutina suave para activar articulaciones al empezar el día.",
-            nivel = 0,
+            nivel = "Nivel 0",
             videoUrl = "https://www.youtube.com/watch?v=mov001",
             fotoUrl = ""
 
