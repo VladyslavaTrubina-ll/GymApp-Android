@@ -22,7 +22,12 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+       
+            
+        <!-- 2. Pantalla principal: se abre desde LogoActivity cuando termina la animación -->
         <activity
+            android:name=".MainActivity"
+            android:exported="true"
             android:name=".Login"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
