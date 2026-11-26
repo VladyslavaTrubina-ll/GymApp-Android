@@ -1,12 +1,15 @@
 package com.example.gymapp
 
+import android.graphics.Bitmap
 import android.os.Bundle
 import android.text.Html
 import android.widget.Button
 import android.widget.EditText
+import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -18,10 +21,40 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 class Registro : AppCompatActivity() {
+
+    // 1. Guardamos la vista de la imagen (ImageView)
+    private lateinit var imgFotoPerfil: ImageView
+
+    // 2. Preparamos el lanzador de la cámara para recibir la foto
+    private val tomarFotoLauncher = registerForActivityResult(
+        ActivityResultContracts.TakePicturePreview()
+    ) { bitmap: Bitmap? ->
+        // Si la foto se ha hecho correctamente
+        if (bitmap != null) {
+            // Mostramos la foto en el ImageView
+            imgFotoPerfil.setImageBitmap(bitmap)
+            Toast.makeText(this, "¡Foto tomada con éxito!", Toast.LENGTH_SHORT).show()
+        } else {
+            // Si el usuario cancela o hay un error
+            Toast.makeText(this, "No se pudo tomar la foto", Toast.LENGTH_SHORT).show()
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_registro)
+
+        // 1. Buscamos el ImageView en el diseño por su ID
+        imgFotoPerfil = findViewById(R.id.imgFotoPerfil)
+
+        // 2. Buscamos el botón en el diseño por su ID
+        val btnAnadirFoto = findViewById<Button>(R.id.btnAnadirFoto)
+
+        // 3. Al pulsar el botón, abrimos la cámara
+        btnAnadirFoto.setOnClickListener {
+            tomarFotoLauncher.launch(null)
+        }
 
         val etNombreUsuario = findViewById<EditText>(R.id.txtNombreUsuario)
         val etNombre = findViewById<EditText>(R.id.txtNombre)
