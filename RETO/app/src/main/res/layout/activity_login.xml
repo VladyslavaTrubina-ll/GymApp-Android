@@ -13,7 +13,9 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/login"
-        android:textSize="24sp"
+        android:textSize="26sp"
+        android:textStyle="bold"
+        android:textColor="#0D3B66"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.498"
@@ -42,7 +44,8 @@
         android:ems="10"
         android:hint="@string/correo"
         android:inputType="text"
-        android:textColorHint="#546E7A"
+        android:textColor="#0D3B66"
+        android:textColorHint="#7A93AC"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -59,7 +62,8 @@
         android:ems="10"
         android:hint="@string/contrase_a"
         android:inputType="textPassword"
-        android:textColorHint="#546E7A"
+        android:textColor="#0D3B66"
+        android:textColorHint="#7A93AC"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -74,6 +78,7 @@
         android:layout_height="wrap_content"
         android:text="@string/recuerdame"
         android:textSize="14sp"
+        android:textColor="#7A7A7A"
         app:layout_constraintBottom_toTopOf="@+id/btnAceptar"
         app:layout_constraintStart_toStartOf="@+id/txtContraseñaLogin"
         app:layout_constraintTop_toBottomOf="@+id/txtContraseñaLogin"
@@ -89,6 +94,7 @@
         app:layout_constraintTop_toBottomOf="@+id/txtContraseñaLogin">
 
         <TextView
+            android:id="@+id/lblCliente"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Cliente"
@@ -103,6 +109,7 @@
             tools:ignore="UseSwitchCompatOrMaterialXml" />
 
         <TextView
+            android:id="@+id/lblEntrenador"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Entrenador"
