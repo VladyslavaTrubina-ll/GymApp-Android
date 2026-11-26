@@ -6,11 +6,16 @@ import android.widget.Button
 import android.widget.CheckBox
 import android.widget.EditText
 import android.widget.Switch
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import com.example.gymapp.data.entity.User
+import androidx.lifecycle.lifecycleScope
+import com.example.gymapp.data.AppDatabase
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class Login : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -25,18 +30,42 @@ class Login : AppCompatActivity() {
         val btnAceptar = findViewById<Button>(R.id.btnAceptar)
         val btnRegistro = findViewById<Button>(R.id.btnRegistro)
 
-        btnAceptar.setOnClickListener {
-            val intent = Intent(this, MainActivity::class.java)
-            startActivity(intent)
-        }
-
+        // Botón de Registro -> Abre la pantalla de Registro
         btnRegistro.setOnClickListener {
             val intent = Intent(this, Registro::class.java)
             startActivity(intent)
         }
-        val base_de_datos = User.getDatabase(this)
-        val user_DAO = base_de_datos.UserDao()
 
+        // Botón de Aceptar -> Valida usuario en la base de datos Room
+        btnAceptar.setOnClickListener {
+            val correo = etCorreo.text.toString().trim()
+            val password = etPassword.text.toString().trim()
+
+            if (correo.isEmpty() || password.isEmpty()) {
+                Toast.makeText(this, "Por favor llena todos los campos", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+
+            // Usamos AppDatabase en lugar de User.getDatabase
+            lifecycleScope.launch(Dispatchers.IO) {
+                val db = AppDatabase.getDatabase(applicationContext)
+                val userDao = db.userDao()
+
+                // Buscamos al usuario por correo
+                val user = userDao.getUserByEmail(correo)
+
+                withContext(Dispatchers.Main) {
+                    if (user != null && user.password == password) {
+                        Toast.makeText(this@Login, "¡Bienvenido, ${user.nombre}!", Toast.LENGTH_SHORT).show()
+                        val intent = Intent(this@Login, MainActivity::class.java)
+                        startActivity(intent)
+                        finish()
+                    } else {
+                        Toast.makeText(this@Login, "Correo o contraseña incorrectos", Toast.LENGTH_SHORT).show()
+                    }
+                }
+            }
+        }
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
