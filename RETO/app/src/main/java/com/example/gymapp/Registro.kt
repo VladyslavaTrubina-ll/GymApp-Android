@@ -32,6 +32,33 @@ class Registro : AppCompatActivity() {
         val btnRegistrar = findViewById<Button>(R.id.btnRegistrar)
         val txtIniciarSesion = findViewById<TextView>(R.id.txtIniciarSesion)
 
+        // Formateador automático para la fecha de nacimiento (formato DD/MM/YYYY mientras se escribe)
+        etFechaNacimiento.addTextChangedListener(object : android.text.TextWatcher {
+            private var isFormatting = false
+
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
+
+            override fun afterTextChanged(s: android.text.Editable?) {
+                if (isFormatting) return
+                isFormatting = true
+
+                val cleanString = s.toString().replace("/", "")
+                val formatted = StringBuilder()
+
+                for (i in cleanString.indices) {
+                    formatted.append(cleanString[i])
+                    // Inserta una barra diagonal (/) automáticamente después del 2do y 4to dígito
+                    if ((i == 1 || i == 3) && i < cleanString.length - 1) {
+                        formatted.append("/")
+                    }
+                }
+
+                s?.replace(0, s.length, formatted.toString())
+                isFormatting = false
+            }
+        })
+
         // Botón de Registrar -> Guarda el usuario en Room y vuelve al Login
         btnRegistrar.setOnClickListener {
             val userName = etNombreUsuario.text.toString().trim()
