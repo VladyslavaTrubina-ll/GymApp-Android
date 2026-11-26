@@ -42,7 +42,6 @@
         android:ems="10"
         android:hint="@string/correo"
         android:inputType="text"
-        android:textColor="#000000"
         android:textColorHint="#546E7A"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -60,7 +59,6 @@
         android:ems="10"
         android:hint="@string/contrase_a"
         android:inputType="textPassword"
-        android:textColor="#000000"
         android:textColorHint="#546E7A"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -81,17 +79,36 @@
         app:layout_constraintTop_toBottomOf="@+id/txtContraseñaLogin"
         tools:ignore="TextSizeCheck" />
 
-    <Switch
-        android:id="@+id/switchClienteEntrenador"
+    <LinearLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:minHeight="48dp"
-        android:text="Cliente / Entrenador"
-        android:textSize="14sp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
         app:layout_constraintBottom_toTopOf="@+id/btnAceptar"
         app:layout_constraintEnd_toEndOf="@+id/txtContraseñaLogin"
-        app:layout_constraintTop_toBottomOf="@+id/txtContraseñaLogin"
-        tools:ignore="UseSwitchCompatOrMaterialXml" />
+        app:layout_constraintTop_toBottomOf="@+id/txtContraseñaLogin">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Cliente"
+            android:textSize="14sp"
+            android:layout_marginEnd="4dp" />
+
+        <Switch
+            android:id="@+id/switchClienteEntrenador"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            tools:ignore="UseSwitchCompatOrMaterialXml" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Entrenador"
+            android:textSize="14sp"
+            android:layout_marginStart="4dp" />
+    </LinearLayout>
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnAceptar"
