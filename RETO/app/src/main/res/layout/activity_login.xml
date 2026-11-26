@@ -23,16 +23,16 @@
 
     <ImageView
         android:id="@+id/imgLogo"
-        android:layout_width="125dp"
-        android:layout_height="110dp"
+        android:layout_width="225dp"
+        android:layout_height="218dp"
         android:contentDescription="@string/el_logo_de_nuestra_aplicacion"
+        android:scaleType="centerCrop"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.136"
-        app:srcCompat="@android:drawable/btn_dialog"
-        tools:srcCompat="@drawable/foto4" />
+        app:layout_constraintVertical_bias="0.046"
+        app:srcCompat="@drawable/foto3" />
 
     <CheckBox
         android:id="@+id/chBoxRecuerdame"
@@ -63,22 +63,22 @@
 
     <Button
         android:id="@+id/btnAceptar"
-        android:layout_width="254dp"
-        android:layout_height="49dp"
+        android:layout_width="252dp"
+        android:layout_height="64dp"
         android:backgroundTint="#0E3B62"
         android:text="@string/aceptar"
         android:textColor="#9DA57F"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.496"
+        app:layout_constraintHorizontal_bias="0.503"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.77" />
+        app:layout_constraintVertical_bias="0.788" />
 
     <Button
         android:id="@+id/btnRegistro"
-        android:layout_width="254dp"
-        android:layout_height="49dp"
+        android:layout_width="262dp"
+        android:layout_height="62dp"
         android:backgroundTint="#0E3B62"
         android:text="@string/registrarse"
         android:textColor="#9DA57F"
@@ -87,7 +87,7 @@
         app:layout_constraintHorizontal_bias="0.496"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.88" />
+        app:layout_constraintVertical_bias="0.898" />
 
     <EditText
         android:id="@+id/txtCorreoLogin"
