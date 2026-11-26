@@ -1,6 +1,7 @@
 package com.example.gymapp
 
 import android.os.Bundle
+import android.text.Html
 import android.widget.Button
 import android.widget.EditText
 import android.widget.TextView
@@ -31,6 +32,10 @@ class Registro : AppCompatActivity() {
         val etConfirmPassword = findViewById<EditText>(R.id.txtConfirmarContrasena)
         val btnRegistrar = findViewById<Button>(R.id.btnRegistrar)
         val txtIniciarSesion = findViewById<TextView>(R.id.txtIniciarSesion)
+
+        // Estilizar el texto inferior "¿Ya tienes una cuenta? Inicia sesión"
+        val loginText = "¿Ya tienes una cuenta? <b><font color='#0D3B66'>Inicia sesión</font></b>"
+        txtIniciarSesion.text = Html.fromHtml(loginText, Html.FROM_HTML_MODE_LEGACY)
 
         // Formateador automático para la fecha de nacimiento (formato DD/MM/YYYY mientras se escribe)
         etFechaNacimiento.addTextChangedListener(object : android.text.TextWatcher {
