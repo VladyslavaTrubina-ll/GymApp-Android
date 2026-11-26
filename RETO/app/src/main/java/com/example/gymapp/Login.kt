@@ -1,5 +1,6 @@
 package com.example.gymapp
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
 import android.widget.CheckBox
@@ -24,6 +25,15 @@ class Login : AppCompatActivity() {
         val btnAceptar = findViewById<Button>(R.id.btnAceptar)
         val btnRegistro = findViewById<Button>(R.id.btnRegistro)
 
+        btnAceptar.setOnClickListener {
+            val intent = Intent(this, MainActivity::class.java)
+            startActivity(intent)
+        }
+
+        btnRegistro.setOnClickListener {
+            val intent = Intent(this, Registro::class.java)
+            startActivity(intent)
+        }
         val base_de_datos = User.getDatabase(this)
         val user_DAO = base_de_datos.UserDao()
 

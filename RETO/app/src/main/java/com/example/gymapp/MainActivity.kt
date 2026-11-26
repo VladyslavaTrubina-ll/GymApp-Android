@@ -62,7 +62,7 @@ class MainActivity : AppCompatActivity() {
                 // Acción al desactivar "Completados"
             }
         }
-
+        cargarDatosPrueba();
     }
 
     private fun cargarDatosPrueba() {

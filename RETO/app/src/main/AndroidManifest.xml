@@ -22,19 +22,25 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-       
-            
-        <!-- 2. Pantalla principal: se abre desde LogoActivity cuando termina la animación -->
+
+        <!-- 2. Pantalla de inicio de sesión (Login) -->
         <activity
-            android:name=".MainActivity"
-            android:exported="true"
             android:name=".Login"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
+        <!-- 3. Pantalla de registro -->
         <activity
             android:name=".Registro"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
+        <!-- 4. Pantalla principal / entrenamientos (MainActivity) -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize" />
+
     </application>
 
 </manifest>
