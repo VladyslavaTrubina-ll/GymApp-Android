@@ -37,7 +37,7 @@
             android:layout_height="wrap_content"
             android:backgroundTint="#0E3B62"
             android:text="@string/a_adir_foto_de_perfil_opcional"
-            android:textColor="#9DA57F"
+            android:textColor="#7CB342"
             tools:ignore="VisualLintButtonSize" />
 
         <EditText
@@ -100,7 +100,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:autofillHints=""
-            android:hint="@string/contrase_a"
+            android:hint="@string/contraseña_registro"
             android:inputType="textPassword"
             android:minHeight="48dp"
             android:textColorHint="#546E7A"
@@ -123,7 +123,7 @@
             android:layout_height="wrap_content"
             android:backgroundTint="#0E3B62"
             android:text="@string/registrar"
-            android:textColor="#9DA57F"
+            android:textColor="#7CB342"
             tools:ignore="VisualLintButtonSize" />
 
         <TextView
