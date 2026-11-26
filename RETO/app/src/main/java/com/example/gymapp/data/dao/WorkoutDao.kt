@@ -1,14 +1,15 @@
 package com.example.gymapp.data.dao
 
+import androidx.room.Dao
 import androidx.room.Delete
 import androidx.room.Insert
 import androidx.room.Query
 import androidx.room.Update
 import com.example.gymapp.data.entity.Workout
-
+@Dao
 interface WorkoutDao {
     @Insert
-    suspend fun insertWorkout(workout: Workout)
+    suspend fun insertWorkout(workout: Workout): Long // devuelve el id del workout insertado
     @Update
     suspend fun updateWorkout(workout: Workout)
     @Delete

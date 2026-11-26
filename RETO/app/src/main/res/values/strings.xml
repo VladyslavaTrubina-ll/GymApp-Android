@@ -5,8 +5,21 @@
     <string name="nombre_pantalla">Nombre_Pantalla</string>
     <string name="workouts">WORKOUTS</string>
     <string name="userlevel">Level: 0 </string>
-
-    <!--Strings del activity login-->
+    <string name="WorkoutFiler_All">Todos</string>
+    <string name="WorkoutFiler_Completed">Completados</string>
+    <string name="allLevels">Todos</string>
+    <string name="l0_txt">Nivel 0</string>
+    <string name="l1_txt">Nivel 1</string>
+    <string name="l2_txt">Nivel 2</string>
+    <string name="l3_txt">Nivel 3</string>
+    <string name="numResults_txt">Resultados encontrados</string>
+    <string name="numExercices_txt">X Ejercicios</string>
+    <string name="workoutName_txt">Workout Name</string>
+    <string name="start_btn">ver video</string>
+</resources>
+    <string name="aceptar">Aceptar</string>
+    <string name="registrarse">Registrarse</string>
+    <string name="recuerdame">Recuerdame</string>
     <string name="el_logo_de_nuestra_aplicacion">El logo de nuestra aplicacion</string>
     <string name="login">Login</string>
     <string name="correo">Correo</string>
