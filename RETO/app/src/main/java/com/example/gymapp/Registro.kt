@@ -1,5 +1,7 @@
 package com.example.gymapp
 
+import android.Manifest
+import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.os.Bundle
 import android.text.Html
@@ -11,6 +13,7 @@ import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
@@ -40,6 +43,18 @@ class Registro : AppCompatActivity() {
         }
     }
 
+    // 3. Lanzador para solicitar el permiso de la cámara en tiempo de ejecución (Runtime Permission)
+    private val requestCameraPermissionLauncher = registerForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { isGranted ->
+        if (isGranted) {
+            // Si el usuario acepta el permiso, abrimos la cámara
+            tomarFotoLauncher.launch(null)
+        } else {
+            Toast.makeText(this, "Se requiere permiso de cámara para tomar la foto", Toast.LENGTH_SHORT).show()
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -51,9 +66,18 @@ class Registro : AppCompatActivity() {
         // 2. Buscamos el botón en el diseño por su ID
         val btnAnadirFoto = findViewById<Button>(R.id.btnAnadirFoto)
 
-        // 3. Al pulsar el botón, abrimos la cámara
+        // 3. Al pulsar el botón, verificamos permisos antes de abrir la cámara
         btnAnadirFoto.setOnClickListener {
-            tomarFotoLauncher.launch(null)
+            when {
+                ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED -> {
+                    // El permiso ya fue concedido, abrimos la cámara
+                    tomarFotoLauncher.launch(null)
+                }
+                else -> {
+                    // Pedimos el permiso al usuario mediante ventana emergente
+                    requestCameraPermissionLauncher.launch(Manifest.permission.CAMERA)
+                }
+            }
         }
 
         val etNombreUsuario = findViewById<EditText>(R.id.txtNombreUsuario)
@@ -131,7 +155,7 @@ class Registro : AppCompatActivity() {
                     return@launch
                 }
 
-                // Crear objeto User con nivel inicial "Nivel 0"
+                // Document/User object creation
                 val newUser = User(
                     idUser = 0,
                     userName = userName,
