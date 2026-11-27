@@ -40,4 +40,29 @@
     <string name="confirmar_contrase_a">Confirmar contraseña</string>
     <string name="registrar">Registrar</string>
     <string name="ya_tienes_una_cuenta_inicia_sesi_n">¿Ya tienes una cuenta? Inicia sesión</string>
+
+    <string name="volver">Volver</string>
+    <string name="datosPersonales">DATOS PERSONALES</string>
+    <string name="usuario">Usuario</string>
+    <string name="nivel">Nivel</string>
+    <string name="email">Email</string>
+    <string name="fecNac">Fecha Nacimiento</string>
+    <string name="contrasena">Contraseña</string>
+    <string name="cancelar">Cancelar</string>
+    <string name="guardarCambios">Guardar cambios</string>
+    <string name="preferencias">Preferencias</string>
+    <string name="preferenciasBottom">Personaliza tu experiencia</string>
+    <string name="tema">Tema</string>
+    <string name="temaOption">Claro ❯</string>
+    <string name="idioma">Idioma</string>
+    <string name="idiomaOption">Español ❯</string>
+
+
+    <!-- Dialogo -->
+    <string name="dialogo_titulo_tema">Elige un tema</string>
+    <string name="opcion_claro">Claro</string>
+    <string name="opcion_oscuro">Oscuro</string>
+    <string name="dialogo_titulo_idioma">Elige un idioma</string>
+
+
 </resources>
