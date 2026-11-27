@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="fondo_pantalla">#121212</color>
+    <color name="fondo_tarjeta">#1E1E1E</color>
+    <color name="fondo_toolbar">#1F1A1A</color>
+    <color name="texto_principal">#E6E1E5</color>
+    <color name="texto_secundario">#CAC4D0</color>
+
+    <color name="icono_perfil">#E0E0E0</color>
+</resources>
