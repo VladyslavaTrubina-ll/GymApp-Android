@@ -119,7 +119,7 @@ class Login : AppCompatActivity() {
                 withContext(Dispatchers.Main) {
                     if (user != null && user.password == password) {
                         Toast.makeText(this@Login, "¡Bienvenido, ${user.nombre}!", Toast.LENGTH_SHORT).show()
-                        val intent = Intent(this@Login, MainActivity::class.java)
+                        val intent = Intent(this@Login, Workouts::class.java)
                         startActivity(intent)
                         finish()
                     } else {
