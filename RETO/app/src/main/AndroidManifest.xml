@@ -46,6 +46,12 @@
             android:exported="true"
             android:windowSoftInputMode="adjustResize" />
 
+        <!-- 5. Pantalla de Workouts -->
+        <activity
+            android:name=".Workouts"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
     </application>
 
 </manifest>
