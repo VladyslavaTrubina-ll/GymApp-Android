@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="56dp"
-    android:background="@color/black"
+    android:background="@color/main_color"
     android:paddingHorizontal="16dp">
 
     <!-- Botón de retroceso a la izquierda -->
@@ -24,18 +24,13 @@
         app:layout_constraintTop_toTopOf="parent" />
 
     <!-- Logo centrado en la cabecera -->
-    <TextView
+    <ImageView
         android:id="@+id/logo"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:clickable="true"
-        android:focusable="true"
-        android:minWidth="48dp"
-        android:padding="8dp"
-        android:text="@string/logo"
-        android:textColor="@android:color/white"
-        android:textSize="24sp"
-        android:textStyle="bold"
+        android:layout_height="40dp"
+        android:adjustViewBounds="true"
+        android:src="@drawable/foto3"
+        android:contentDescription="@string/logo"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
