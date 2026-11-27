@@ -5,6 +5,361 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:elevation="12dp"
+    android:visibility="visible"
     tools:context=".Perfil">
+
+
+    <include
+        android:id="@+id/headerPerfil"
+        layout="@layout/header"
+        android:layout_width="0dp"
+        android:layout_height="56dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+
+    <ScrollView
+        android:id="@+id/scrollviewPerfil"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="1dp"
+        android:background="@color/fondo_pantalla"
+        android:backgroundTint="#FFFFFF"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/headerPerfil">
+
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/fondo_pantalla"
+            android:orientation="vertical"
+            android:paddingHorizontal="20dp">
+
+
+            <FrameLayout
+                android:id="@+id/frameLayoutId"
+                android:layout_width="130dp"
+                android:layout_height="130dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="24dp">
+
+
+                <com.google.android.material.imageview.ShapeableImageView
+                    android:id="@+id/fotoPerfil"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="centerCrop"
+                    app:shapeAppearanceOverlay="@style/CirculoPerfil"
+                    app:srcCompat="@drawable/iconosinperfil" />
+
+
+                <com.google.android.material.floatingactionbutton.FloatingActionButton
+                    android:id="@+id/btnAñadirFoto"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="bottom|end"
+                    android:clickable="true"
+                    android:contentDescription="Cambiar foto de perfil"
+                    app:backgroundTint="#222222"
+                    app:fabCustomSize="38dp"
+                    app:maxImageSize="18dp"
+                    app:srcCompat="@drawable/fotocamara"
+                    app:tint="#FFFFFF" />
+
+
+            </FrameLayout>
+
+
+            <TextView
+                android:id="@+id/nombreUsuario"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:text="Jose Luis Aguirre"
+                android:textSize="30sp"
+                android:textStyle="bold" />
+
+
+            <TextView
+                android:id="@+id/tvDatosPersonales"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:layout_marginBottom="15dp"
+                android:text="@string/datosPersonales"
+                android:textStyle="bold" />
+
+
+            <TextView
+                android:id="@+id/tvUsername"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="5dp"
+                android:text="@string/usuario" />
+
+
+            <EditText
+                android:id="@+id/txtUsuario"
+                android:layout_width="match_parent"
+                android:layout_height="42dp"
+                android:layout_marginLeft="10dp"
+                android:layout_marginRight="10dp"
+                android:background="@drawable/bordeedittext"
+                android:elevation="12dp"
+                android:ems="10"
+                android:enabled="false"
+                android:inputType="text"
+                android:padding="6dp"
+                android:text="Prueba" />
+
+
+            <TextView
+                android:id="@+id/tvNivel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="5dp"
+                android:text="@string/nivel"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+
+            <EditText
+                android:id="@+id/txtNivel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="10dp"
+                android:layout_marginRight="10dp"
+                android:background="@drawable/bordeedittext"
+                android:elevation="12dp"
+                android:ems="10"
+                android:enabled="false"
+                android:inputType="text"
+                android:text="0" />
+
+
+            <TextView
+                android:id="@+id/tvNombre"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="5dp"
+                android:text="@string/nombre" />
+
+
+            <EditText
+                android:id="@+id/txtNombre"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="10dp"
+                android:layout_marginRight="10dp"
+                android:background="@drawable/bordeedittext"
+                android:elevation="12dp"
+                android:ems="10"
+                android:enabled="true"
+                android:inputType="text"
+                android:text="Jose Luis" />
+
+
+            <TextView
+                android:id="@+id/tvApellidos"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="5dp"
+                android:text="@string/apellidos" />
+
+
+            <EditText
+                android:id="@+id/txtApellidos"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="10dp"
+                android:layout_marginRight="10dp"
+                android:background="@drawable/bordeedittext"
+                android:elevation="12dp"
+                android:ems="10"
+                android:inputType="text"
+                android:text="Aguirre" />
+
+
+            <TextView
+                android:id="@+id/tvEmail"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="5dp"
+                android:text="@string/email" />
+
+
+            <EditText
+                android:id="@+id/txtEmail"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="10dp"
+                android:layout_marginRight="10dp"
+                android:background="@drawable/bordeedittext"
+                android:elevation="12dp"
+                android:ems="10"
+                android:inputType="textEmailAddress"
+                android:text="ejemplo@gmail.com" />
+
+
+            <TextView
+                android:id="@+id/tvFecNac"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="5dp"
+                android:text="@string/fecNac" />
+
+
+            <EditText
+                android:id="@+id/txtFecNac"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="10dp"
+                android:layout_marginRight="10dp"
+                android:background="@drawable/bordeedittext"
+                android:clickable="true"
+                android:elevation="12dp"
+                android:ems="10"
+                android:focusable="false"
+                android:inputType="date" />
+
+
+            <TextView
+                android:id="@+id/tvContrasena"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="5dp"
+                android:text="@string/contrasena" />
+
+
+            <EditText
+                android:id="@+id/txtContrasena"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="10dp"
+                android:layout_marginRight="10dp"
+                android:layout_marginBottom="20dp"
+                android:background="@drawable/bordeedittext"
+                android:elevation="12dp"
+                android:ems="10"
+                android:inputType="textPassword"
+                android:text="ejemplo" />
+
+
+            <LinearLayout
+                android:id="@+id/layoutBotones"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="horizontal">
+
+
+                <Button
+                    android:id="@+id/btnCancelar"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/cancelar" />
+
+
+                <Button
+                    android:id="@+id/btnGuardarCambios"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/guardarCambios" />
+            </LinearLayout>
+
+
+            <TextView
+                android:id="@+id/tvPreferencias"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:scrollbarSize="4dp"
+                android:text="@string/preferencias"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+
+            <TextView
+                android:id="@+id/tvPreferenciasBottom"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/preferenciasBottom" />
+
+
+            <LinearLayout
+                android:id="@+id/layoutTema"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_marginTop="10dp"
+                android:layout_marginBottom="10dp"
+                android:background="@drawable/bordeedittext"
+                android:clickable="true"
+                android:elevation="12dp"
+                android:orientation="horizontal">
+
+
+                <TextView
+                    android:id="@+id/tvTema"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:text="@string/tema" />
+
+
+                <TextView
+                    android:id="@+id/tvOpcionTema"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:text="@string/temaOption" />
+            </LinearLayout>
+
+
+            <LinearLayout
+                android:id="@+id/layoutIdioma"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_marginTop="10dp"
+                android:layout_marginBottom="10dp"
+                android:background="@drawable/bordeedittext"
+                android:clickable="true"
+                android:elevation="12dp"
+                android:orientation="horizontal">
+
+
+                <TextView
+                    android:id="@+id/tvIdioma"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:text="@string/idioma" />
+
+
+
+
+                <TextView
+                    android:id="@+id/tvOpcionIdioma"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:text="@string/idiomaOption" />
+            </LinearLayout>
+
+
+        </LinearLayout>
+    </ScrollView>
+
+
+
 
 </androidx.constraintlayout.widget.ConstraintLayout>
