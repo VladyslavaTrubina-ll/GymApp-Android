@@ -5,12 +5,14 @@ import android.os.Bundle
 import android.widget.Button
 import android.widget.CheckBox
 import android.widget.EditText
-import android.widget.Switch
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import com.example.gymapp.data.entity.User
+import androidx.lifecycle.lifecycleScope
+import com.example.gymapp.data.AppDatabase
+import kotlinx.coroutines.launch
 
 class Login : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -21,11 +23,51 @@ class Login : AppCompatActivity() {
         val etCorreo = findViewById<EditText>(R.id.txtCorreoLogin)
         val etPassword = findViewById<EditText>(R.id.txtContraseñaLogin)
         val cbRecuerdame = findViewById<CheckBox>(R.id.chBoxRecuerdame)
-        val switchRol = findViewById<Switch>(R.id.switchClienteEntrenador)
         val btnAceptar = findViewById<Button>(R.id.btnAceptar)
         val btnRegistro = findViewById<Button>(R.id.btnRegistro)
 
+        val baseDeDatos = AppDatabase.getDatabase(this)
+        val userDAO = baseDeDatos.userDao()
+
+        //Apartado de Remember me
+        val prefs = getSharedPreferences("GymAppPrefs", MODE_PRIVATE)
+        val credencialesGuardadas = prefs.getString("correo recordado", null)
+
+        if (credencialesGuardadas != null) {
+            etCorreo.setText(credencialesGuardadas)
+            cbRecuerdame.isChecked = true
+        }
+
+        //Apartado intents botones
         btnAceptar.setOnClickListener {
+            val correo = etCorreo.toString().trim()
+            val pass = etPassword.text.toString().trim()
+
+            if (correo.isEmpty() || pass.isEmpty()) {
+                Toast.makeText(this, "rellena todos los campos", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+
+            lifecycleScope.launch {
+                val usuario = userDAO.getUserByEmail(correo)
+
+                if (usuario != null && usuario.password == pass) {
+                    val esEntrenador = (correo == "entrenador@gym.com")
+                    if (esEntrenador) {
+                        Toast.makeText(this@Login, "Bienvenido entrenador", Toast.LENGTH_SHORT).show()
+                        //val intent = Intent(this, )
+                        //startActivity(intent)
+                    } else {
+                        Toast.makeText(this@Login, "Bienvenido cliente", Toast.LENGTH_SHORT).show()
+                        val intent = Intent(this@Login, MainActivity::class.java)
+                        startActivity(intent)
+                    }
+                    finish()
+                } else {
+                    Toast.makeText(this@Login, "Correo o contraseña incorrectos", Toast.LENGTH_SHORT).show()
+                }
+            }
+
             val intent = Intent(this, MainActivity::class.java)
             startActivity(intent)
         }
@@ -34,9 +76,6 @@ class Login : AppCompatActivity() {
             val intent = Intent(this, Registro::class.java)
             startActivity(intent)
         }
-        val base_de_datos = User.getDatabase(this)
-        val user_DAO = base_de_datos.UserDao()
-
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
