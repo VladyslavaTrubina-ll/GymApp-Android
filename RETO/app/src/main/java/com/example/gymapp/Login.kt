@@ -45,11 +45,11 @@ class Login : AppCompatActivity() {
 
         //Apartado intents botones
         btnAceptar.setOnClickListener {
-            val correo = etCorreo.toString().trim()
+            val correo = etCorreo.text.toString().trim()
             val pass = etPassword.text.toString().trim()
 
             if (correo.isEmpty() || pass.isEmpty()) {
-                Toast.makeText(this, "rellena todos los campos", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "Rellena todos los campos", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 
@@ -72,17 +72,6 @@ class Login : AppCompatActivity() {
                     Toast.makeText(this@Login, "Correo o contraseña incorrectos", Toast.LENGTH_SHORT).show()
                 }
             }
-
-            val intent = Intent(this, MainActivity::class.java)
-            startActivity(intent)
-        }
-
-        // Estado inicial al abrir la pantalla (Cliente por defecto)
-        updateRoleLabels(switchRol.isChecked)
-
-        // Listener para cambios en el switch
-        switchRol.setOnCheckedChangeListener { _, isChecked ->
-            updateRoleLabels(isChecked)
         }
 
         // Botón de Registro -> Abre la pantalla de Registro
