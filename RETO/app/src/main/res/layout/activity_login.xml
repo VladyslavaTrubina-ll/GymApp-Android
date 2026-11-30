@@ -13,7 +13,9 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/login"
-        android:textSize="24sp"
+        android:textSize="26sp"
+        android:textStyle="bold"
+        android:textColor="#0D3B66"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.498"
@@ -23,88 +25,132 @@
 
     <ImageView
         android:id="@+id/imgLogo"
-        android:layout_width="125dp"
-        android:layout_height="110dp"
+        android:layout_width="225dp"
+        android:layout_height="218dp"
         android:contentDescription="@string/el_logo_de_nuestra_aplicacion"
+        android:scaleType="centerCrop"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.136"
-        app:srcCompat="@android:drawable/btn_dialog"
-        tools:srcCompat="@drawable/foto4" />
-
-    <CheckBox
-        android:id="@+id/chBoxRecuerdame"
-        android:layout_width="261dp"
-        android:layout_height="48dp"
-        android:text="@string/recuerdame"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.52"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.617"
-        tools:ignore="TextSizeCheck" />
-
-    <Button
-        android:id="@+id/btnAceptar"
-        android:layout_width="254dp"
-        android:layout_height="49dp"
-        android:backgroundTint="#0E3B62"
-        android:text="@string/aceptar"
-        android:textColor="#9DA57F"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.496"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.73" />
-
-    <Button
-        android:id="@+id/btnRegistro"
-        android:layout_width="254dp"
-        android:layout_height="49dp"
-        android:backgroundTint="#0E3B62"
-        android:text="@string/registrarse"
-        android:textColor="#9DA57F"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.496"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.828" />
+        app:layout_constraintVertical_bias="0.046"
+        app:srcCompat="@drawable/foto3" />
 
     <EditText
         android:id="@+id/txtCorreoLogin"
-        android:layout_width="261dp"
+        android:layout_width="0dp"
         android:layout_height="48dp"
         android:autofillHints=""
         android:ems="10"
         android:hint="@string/correo"
         android:inputType="text"
+        android:textColor="#0D3B66"
+        android:textColorHint="#7A93AC"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintWidth_percent="0.75"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.422"
+        app:layout_constraintVertical_bias="0.41"
         tools:ignore="LabelFor" />
 
     <EditText
         android:id="@+id/txtContraseñaLogin"
-        android:layout_width="260dp"
+        android:layout_width="0dp"
         android:layout_height="48dp"
         android:autofillHints=""
         android:ems="10"
         android:hint="@string/contrase_a"
         android:inputType="textPassword"
-        android:textColorHint="#546E7A"
+        android:textColor="#0D3B66"
+        android:textColorHint="#7A93AC"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.496"
         app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintWidth_percent="0.75"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.518"
+        app:layout_constraintVertical_bias="0.5"
         tools:ignore="LabelFor" />
+
+    <CheckBox
+        android:id="@+id/chBoxRecuerdame"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/recuerdame"
+        android:textSize="14sp"
+        android:textColor="#7A7A7A"
+        app:layout_constraintBottom_toTopOf="@+id/btnAceptar"
+        app:layout_constraintStart_toStartOf="@+id/txtContraseñaLogin"
+        app:layout_constraintTop_toBottomOf="@+id/txtContraseñaLogin"
+        tools:ignore="TextSizeCheck" />
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        app:layout_constraintBottom_toTopOf="@+id/btnAceptar"
+        app:layout_constraintEnd_toEndOf="@+id/txtContraseñaLogin"
+        app:layout_constraintTop_toBottomOf="@+id/txtContraseñaLogin">
+
+        <TextView
+            android:id="@+id/lblCliente"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Cliente"
+            android:textSize="14sp"
+            android:layout_marginEnd="4dp" />
+
+        <Switch
+            android:id="@+id/switchClienteEntrenador"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            tools:ignore="UseSwitchCompatOrMaterialXml" />
+
+        <TextView
+            android:id="@+id/lblEntrenador"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Entrenador"
+            android:textSize="14sp"
+            android:layout_marginStart="4dp" />
+    </LinearLayout>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnAceptar"
+        android:layout_width="0dp"
+        android:layout_height="56dp"
+        android:backgroundTint="#0D3B66"
+        android:text="@string/aceptar"
+        android:textColor="#FFFFFF"
+        android:textSize="16sp"
+        android:textAllCaps="false"
+        app:cornerRadius="6dp"
+        app:elevation="0dp"
+        android:stateListAnimator="@null"
+        app:layout_constraintBottom_toTopOf="@+id/btnRegistro"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintWidth_percent="0.85"
+        android:layout_marginBottom="12dp" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnRegistro"
+        android:layout_width="0dp"
+        android:layout_height="56dp"
+        android:layout_marginBottom="32dp"
+        android:backgroundTint="#7A93AC"
+        android:stateListAnimator="@null"
+        android:text="@string/registrarse"
+        android:textAllCaps="false"
+        android:textColor="#FFFFFF"
+        android:textSize="16sp"
+        app:cornerRadius="6dp"
+        app:elevation="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintWidth_percent="0.85" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

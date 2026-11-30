@@ -1,6 +1,9 @@
 package com.example.gymapp
 
 import android.content.Intent
+import android.graphics.Color
+import android.graphics.Typeface
+import android.content.res.ColorStateList
 import android.os.Bundle
 import android.widget.Button
 import android.widget.CheckBox
@@ -12,7 +15,9 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
 import com.example.gymapp.data.AppDatabase
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class Login : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -72,6 +77,15 @@ class Login : AppCompatActivity() {
             startActivity(intent)
         }
 
+        // Estado inicial al abrir la pantalla (Cliente por defecto)
+        updateRoleLabels(switchRol.isChecked)
+
+        // Listener para cambios en el switch
+        switchRol.setOnCheckedChangeListener { _, isChecked ->
+            updateRoleLabels(isChecked)
+        }
+
+        // Botón de Registro -> Abre la pantalla de Registro
         btnRegistro.setOnClickListener {
             val intent = Intent(this, Registro::class.java)
             startActivity(intent)
