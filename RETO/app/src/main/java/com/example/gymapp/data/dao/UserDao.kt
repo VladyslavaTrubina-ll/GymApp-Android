@@ -20,7 +20,15 @@ interface UserDao {
     suspend fun registerUserInit(nombre: String, apellidos: String, email: String, password: String, fechaNacimiento: String)
     @Query("SELECT * FROM t_user WHERE email = :email") // este metodo se llamaria en el login
     suspend fun getUserByEmail(email: String): User?
+    @Query("SELECT * FROM t_user WHERE idUser = :idUser")
+    suspend fun getUserById(idUser: Int): User?
     @Query("INSERT INTO t_user(userName, nombre, apellidos, fechaNacimiento, tipoUsuario, fotoUser, password) VALUES (:userName, :nombre, :apellidos, :fechaNacimiento, :tipoUsuario, :fotoUser, :password)")
     suspend fun editUser(userName: String, nombre: String, apellidos: String, fechaNacimiento: String, tipoUsuario: String, fotoUser: String, password: String)
+
+    @Query("UPDATE t_user SET userName = :userName, nombre = :nombre, apellidos = :apellidos, fechaNacimiento = :fechaNacimiento, fotoUser = :fotoUser, password = :password WHERE idUser = :idUser")
+    suspend fun editUserPerfil(idUser: Int, userName: String, nombre: String, apellidos: String, fechaNacimiento: String, fotoUser: String, password: String)
+
 }
+
+
 

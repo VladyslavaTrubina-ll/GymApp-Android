@@ -6,4 +6,14 @@
     <color name="light_gray">#E0E0E0</color>
     <color name="youtube_red">#c92302</color>
     <color name="main_color">#F1EFE7</color>
+
+
+    <color name="fondo_pantalla">#E4E2E2</color>
+    <color name="fondo_tarjeta">#FFFFFF</color>
+    <color name="fondo_toolbar">#FDF0F0</color>
+    <color name="texto_principal">#1C1B1F</color>
+    <color name="texto_secundario">#49454F</color>
+
+    <color name="icono_perfil">#222222</color>
+
 </resources>

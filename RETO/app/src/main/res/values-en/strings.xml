@@ -1,0 +1,29 @@
+<resources>
+    <string name="app_name">GymApp</string>
+    <string name="volver">Back</string>
+    <string name="datosPersonales">PERSONAL DATA</string>
+    <string name="usuario">Username</string>
+    <string name="nivel">Level</string>
+    <string name="nombre">First Name</string>
+    <string name="apellidos">Last Name</string>
+    <string name="email">Email</string>
+    <string name="fecNac">Birth Date</string>
+    <string name="contrasena">Password</string>
+    <string name="cancelar">Cancel</string>
+    <string name="guardarCambios">Save changes</string>
+    <string name="preferencias">Preferences</string>
+    <string name="preferenciasBottom">Customize your experience</string>
+    <string name="tema">Theme</string>
+    <string name="temaOption">Light ❯</string>
+    <string name="idioma">Language</string>
+    <string name="idiomaOption">English ❯</string>
+
+
+    <!--Dialog-->
+    <string name="dialogo_titulo_tema">Choose a theme</string>
+    <string name="opcion_claro">Light</string>
+    <string name="opcion_oscuro">Dark</string>
+    <string name="dialogo_titulo_idioma">Choose a language</string>
+
+</resources>
+
