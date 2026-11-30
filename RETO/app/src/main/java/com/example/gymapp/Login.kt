@@ -8,8 +8,6 @@ import android.os.Bundle
 import android.widget.Button
 import android.widget.CheckBox
 import android.widget.EditText
-import android.widget.Switch
-import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -30,58 +28,53 @@ class Login : AppCompatActivity() {
         val etCorreo = findViewById<EditText>(R.id.txtCorreoLogin)
         val etPassword = findViewById<EditText>(R.id.txtContraseñaLogin)
         val cbRecuerdame = findViewById<CheckBox>(R.id.chBoxRecuerdame)
-        val switchRol = findViewById<Switch>(R.id.switchClienteEntrenador)
-        val lblCliente = findViewById<TextView>(R.id.lblCliente)
-        val lblEntrenador = findViewById<TextView>(R.id.lblEntrenador)
         val btnAceptar = findViewById<Button>(R.id.btnAceptar)
         val btnRegistro = findViewById<Button>(R.id.btnRegistro)
 
-        // 1. Configuración de colores del Checkbox (Recuérdame): #0D3B66 al marcar, #7A7A7A desmarcado
-        val cbStates = arrayOf(
-            intArrayOf(android.R.attr.state_checked),
-            intArrayOf(-android.R.attr.state_checked)
-        )
-        val cbColors = intArrayOf(
-            Color.parseColor("#0D3B66"), // Checked (Dark Blue)
-            Color.parseColor("#7A7A7A")  // Unchecked (Medium Gray)
-        )
-        cbRecuerdame.buttonTintList = ColorStateList(cbStates, cbColors)
+        val baseDeDatos = AppDatabase.getDatabase(this)
+        val userDAO = baseDeDatos.userDao()
 
-        // 2. Configuración de colores del Switch (thumb y track)
-        val switchStates = arrayOf(
-            intArrayOf(android.R.attr.state_checked),
-            intArrayOf(-android.R.attr.state_checked)
-        )
-        val thumbColors = intArrayOf(
-            Color.parseColor("#0D3B66"), // Entrenador (checked - Dark Blue)
-            Color.parseColor("#7A93AC")  // Cliente (unchecked - Light Slate Blue)
-        )
-        val trackColors = intArrayOf(
-            Color.parseColor("#0D3B66"), // Entrenador (checked - Dark Blue)
-            Color.parseColor("#4D7A93AC") // Cliente (unchecked - Semi-transparent Slate Blue)
-        )
-        switchRol.thumbTintList = ColorStateList(switchStates, thumbColors)
-        switchRol.trackTintList = ColorStateList(switchStates, trackColors)
+        //Apartado de Remember me
+        val prefs = getSharedPreferences("GymAppPrefs", MODE_PRIVATE)
+        val credencialesGuardadas = prefs.getString("correo recordado", null)
 
-        // 3. Función para actualizar estilos y colores de las etiquetas de rol de forma dinámica
-        val updateRoleLabels = { isEntrenador: Boolean ->
-            if (isEntrenador) {
-                // Entrenador activo -> #0D3B66, bold
-                lblEntrenador.setTextColor(Color.parseColor("#0D3B66"))
-                lblEntrenador.setTypeface(null, Typeface.BOLD)
+        if (credencialesGuardadas != null) {
+            etCorreo.setText(credencialesGuardadas)
+            cbRecuerdame.isChecked = true
+        }
 
-                // Cliente inactivo -> #7A7A7A, normal
-                lblCliente.setTextColor(Color.parseColor("#7A7A7A"))
-                lblCliente.setTypeface(null, Typeface.NORMAL)
-            } else {
-                // Cliente activo -> #0D3B66, bold
-                lblCliente.setTextColor(Color.parseColor("#0D3B66"))
-                lblCliente.setTypeface(null, Typeface.BOLD)
+        //Apartado intents botones
+        btnAceptar.setOnClickListener {
+            val correo = etCorreo.toString().trim()
+            val pass = etPassword.text.toString().trim()
 
-                // Entrenador inactivo -> #7A7A7A, normal
-                lblEntrenador.setTextColor(Color.parseColor("#7A7A7A"))
-                lblEntrenador.setTypeface(null, Typeface.NORMAL)
+            if (correo.isEmpty() || pass.isEmpty()) {
+                Toast.makeText(this, "rellena todos los campos", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
             }
+
+            lifecycleScope.launch {
+                val usuario = userDAO.getUserByEmail(correo)
+
+                if (usuario != null && usuario.password == pass) {
+                    val esEntrenador = (correo == "entrenador@gym.com")
+                    if (esEntrenador) {
+                        Toast.makeText(this@Login, "Bienvenido entrenador", Toast.LENGTH_SHORT).show()
+                        //val intent = Intent(this, )
+                        //startActivity(intent)
+                    } else {
+                        Toast.makeText(this@Login, "Bienvenido cliente", Toast.LENGTH_SHORT).show()
+                        val intent = Intent(this@Login, MainActivity::class.java)
+                        startActivity(intent)
+                    }
+                    finish()
+                } else {
+                    Toast.makeText(this@Login, "Correo o contraseña incorrectos", Toast.LENGTH_SHORT).show()
+                }
+            }
+
+            val intent = Intent(this, MainActivity::class.java)
+            startActivity(intent)
         }
 
         // Estado inicial al abrir la pantalla (Cliente por defecto)
@@ -96,37 +89,6 @@ class Login : AppCompatActivity() {
         btnRegistro.setOnClickListener {
             val intent = Intent(this, Registro::class.java)
             startActivity(intent)
-        }
-
-        // Botón de Aceptar -> Valida usuario en la base de datos Room
-        btnAceptar.setOnClickListener {
-            val correo = etCorreo.text.toString().trim()
-            val password = etPassword.text.toString().trim()
-
-            if (correo.isEmpty() || password.isEmpty()) {
-                Toast.makeText(this, "Por favor llena todos los campos", Toast.LENGTH_SHORT).show()
-                return@setOnClickListener
-            }
-
-            // Usamos AppDatabase para verificar el usuario
-            lifecycleScope.launch(Dispatchers.IO) {
-                val db = AppDatabase.getDatabase(applicationContext)
-                val userDao = db.userDao()
-
-                // Buscamos al usuario por correo
-                val user = userDao.getUserByEmail(correo)
-
-                withContext(Dispatchers.Main) {
-                    if (user != null && user.password == password) {
-                        Toast.makeText(this@Login, "¡Bienvenido, ${user.nombre}!", Toast.LENGTH_SHORT).show()
-                        val intent = Intent(this@Login, Workouts::class.java)
-                        startActivity(intent)
-                        finish()
-                    } else {
-                        Toast.makeText(this@Login, "Correo o contraseña incorrectos", Toast.LENGTH_SHORT).show()
-                    }
-                }
-            }
         }
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
