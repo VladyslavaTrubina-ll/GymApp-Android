@@ -58,16 +58,7 @@ class Login : AppCompatActivity() {
                 val usuario = userDAO.getUserByEmail(correo)
 
                 if (usuario != null && usuario.password == pass) {
-                    if (cbRecuerdame.isChecked) {
-                        prefs.edit {
-                            putString("correo recordado", correo)
-                            putString("contraseña recordada", pass)
-                        }
-                    } else {
-                        prefs.edit {
-                            remove("correo recordado")
-                            remove("contraseña recordada")
-                        }
+
                     }
                     Toast.makeText(this@Login, "Bienvenido cliente", Toast.LENGTH_SHORT).show()
                     val intent = Intent(this@Login, Workouts::class.java)
