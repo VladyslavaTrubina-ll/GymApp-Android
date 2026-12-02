@@ -12,3 +12,13 @@ data class Workout(
     var videoUrl: String,
     var fotoUrl: String
 )
+
+data class WorkoutWithExerciseCount(
+    val idWorkout: Int,
+    val nombre: String,
+    val descripcion: String,
+    val nivel: String,
+    val videoUrl: String,
+    val fotoUrl: String,
+    val exerciseCount: Int
+)
