@@ -86,16 +86,16 @@ class Workouts : AppCompatActivity() {
                 insertarWorkoutsPrueba(workoutDAO, exerciseDao)
             }
 
-            // 2. Ahora consultamos con la seguridad de que ya están en la base de datos
-            val dbWorkouts = workoutDAO.getAllWorkouts()
+            // 2. Ahora consultamos directamente los workouts con su conteo en una sola consulta SQL
+            val dbWorkouts = workoutDAO.getWorkoutsWithExerciseCount()
             
-            // Mapeamos (transformamos) cada objeto de la entidad Room (dbWorkout) 
-            // al modelo de interfaz (Workout) que espera nuestro WorkoutAdapter
-            val workoutList = dbWorkouts.map { dbWorkout ->
+            // Mapeamos (transformamos) cada objeto al modelo de interfaz (Workout) que espera nuestro WorkoutAdapter
+            val workoutList = dbWorkouts.map { item ->
                 Workout(
-                    title = dbWorkout.nombre,
-                    level = dbWorkout.nivel,
-                    videoUrl = dbWorkout.videoUrl
+                    title = item.nombre,
+                    exercises = "${item.exerciseCount} Ejercicios",
+                    level = item.nivel,
+                    videoUrl = item.videoUrl
                 )
             }
 
