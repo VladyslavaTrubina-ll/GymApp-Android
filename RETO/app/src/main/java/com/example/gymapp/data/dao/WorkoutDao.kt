@@ -25,4 +25,12 @@ interface WorkoutDao {
         FROM t_workout
     """)
     suspend fun getWorkoutsWithExerciseCount(): List<WorkoutWithExerciseCount>
+
+    @Query("""
+        SELECT t_workout.*, 
+               (SELECT COUNT(*) FROM t_exercise WHERE t_exercise.idWorkout = t_workout.idWorkout) AS exerciseCount 
+        FROM t_workout 
+        WHERE nivel = :nivel
+    """)
+    suspend fun getWorkoutsByNivelWithExerciseCount(nivel: String): List<WorkoutWithExerciseCount>
 }
