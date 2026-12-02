@@ -60,11 +60,11 @@ class Login : AppCompatActivity() {
                     val esEntrenador = (correo == "entrenador@gym.com")
                     if (esEntrenador) {
                         Toast.makeText(this@Login, "Bienvenido entrenador", Toast.LENGTH_SHORT).show()
-                        //val intent = Intent(this, )
-                        //startActivity(intent)
+                        val intent = Intent(this@Login, Workouts::class.java)
+                        startActivity(intent)
                     } else {
                         Toast.makeText(this@Login, "Bienvenido cliente", Toast.LENGTH_SHORT).show()
-                        val intent = Intent(this@Login, MainActivity::class.java)
+                        val intent = Intent(this@Login, Workouts::class.java)
                         startActivity(intent)
                     }
                     finish()
