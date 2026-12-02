@@ -42,32 +42,32 @@
             app:layout_constraintStart_toEndOf="@+id/workoutIcon"
             app:layout_constraintTop_toTopOf="parent" />
 
-        <!-- Ejercicios del Workout -->
+        <!-- Nivel del Workout (primero) -->
         <TextView
-            android:id="@+id/workoutExercises"
+            android:id="@+id/workoutLevel"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"
             android:layout_marginTop="4dp"
-            android:text="@string/numExercices_txt"
+            android:text="@string/l0_txt"
             android:textColor="@android:color/darker_gray"
             android:textSize="14sp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toEndOf="@+id/workoutIcon"
             app:layout_constraintTop_toBottomOf="@+id/workoutTitle" />
 
-        <!-- Nivel al lado de Ejercicios -->
+        <!-- Ejercicios del Workout al lado del Nivel (segundo) -->
         <TextView
-            android:id="@+id/workoutLevel"
+            android:id="@+id/workoutExercises"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
-            android:text="@string/l0_txt"
+            android:text="@string/numExercices_txt"
             android:textColor="@android:color/darker_gray"
             android:textSize="14sp"
-            app:layout_constraintBottom_toBottomOf="@+id/workoutExercises"
-            app:layout_constraintStart_toEndOf="@+id/workoutExercises"
-            app:layout_constraintTop_toTopOf="@+id/workoutExercises" />
+            app:layout_constraintBottom_toBottomOf="@+id/workoutLevel"
+            app:layout_constraintStart_toEndOf="@+id/workoutLevel"
+            app:layout_constraintTop_toTopOf="@+id/workoutLevel" />
 
         <!-- Botón a la derecha con icono de Play y color rojo YouTube -->
         <Button
