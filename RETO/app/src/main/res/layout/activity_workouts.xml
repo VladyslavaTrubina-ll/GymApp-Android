@@ -27,29 +27,40 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
-    <ToggleButton
-        android:id="@+id/toggleButton_all"
-        android:layout_width="wrap_content"
+    <LinearLayout
+        android:id="@+id/toggleButtonContainer"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
-        android:textOff="@string/WorkoutFiler_All"
-        android:textOn="@string/WorkoutFiler_All"
-        app:layout_constraintEnd_toStartOf="@+id/toggleButton_completed"
-        app:layout_constraintHorizontal_chainStyle="packed"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/subheader" />
-
-    <ToggleButton
-        android:id="@+id/toggleButton_completed"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="16dp"
-        android:layout_marginTop="12dp"
-        android:textOff="@string/WorkoutFiler_Completed"
-        android:textOn="@string/WorkoutFiler_Completed"
+        android:orientation="horizontal"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@+id/toggleButton_all"
-        app:layout_constraintTop_toBottomOf="@+id/subheader" />
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/subheader">
+
+        <ToggleButton
+            android:id="@+id/toggleButton_all"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_weight="1"
+            android:backgroundTint="@color/secondary_blue"
+            android:textColor="@color/white"
+            android:textAllCaps="false"
+            android:textOff="@string/WorkoutFiler_All"
+            android:textOn="@string/WorkoutFiler_All"
+            tools:ignore="VisualLintButtonSize" />
+
+        <ToggleButton
+            android:id="@+id/toggleButton_completed"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_weight="1"
+            android:backgroundTint="@color/secondary_blue"
+            android:textColor="@color/white"
+            android:textAllCaps="false"
+            android:textOff="@string/WorkoutFiler_Completed"
+            android:textOn="@string/WorkoutFiler_Completed"
+            tools:ignore="VisualLintButtonSize" />
+    </LinearLayout>
 
     <!-- Contenedor horizontal para los 5 botones para el filtro de Workout-->
 
@@ -62,86 +73,96 @@
         android:paddingHorizontal="4dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/toggleButton_all">
+        app:layout_constraintTop_toBottomOf="@+id/toggleButtonContainer">
 
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/alllevel_button"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="48dp"
             android:layout_marginEnd="2dp"
             android:layout_weight="1"
-            android:backgroundTint="@color/off_white"
+            android:backgroundTint="@color/primary_blue"
+            android:textColor="@color/white"
             android:maxLines="1"
             android:paddingHorizontal="0dp"
             android:text="@string/allLevels"
             android:textAllCaps="false"
-            android:textColor="@color/black"
             android:textSize="11sp"
-            app:strokeColor="@color/black"
-            app:strokeWidth="1.5dp" />
+            app:cornerRadius="0dp"
+            app:elevation="0dp"
+            android:stateListAnimator="@null"
+            tools:ignore="VisualLintButtonSize" />
 
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/level0_button"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="48dp"
             android:layout_marginEnd="2dp"
             android:layout_weight="1"
-            android:backgroundTint="@color/off_white"
+            android:backgroundTint="@color/primary_blue"
+            android:textColor="@color/white"
             android:maxLines="1"
             android:paddingHorizontal="0dp"
             android:text="@string/l0_txt"
             android:textAllCaps="false"
-            android:textColor="@color/black"
             android:textSize="11sp"
-            app:strokeColor="@color/black"
-            app:strokeWidth="1.5dp" />
+            app:cornerRadius="0dp"
+            app:elevation="0dp"
+            android:stateListAnimator="@null"
+            tools:ignore="VisualLintButtonSize" />
 
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/level1_button"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="48dp"
             android:layout_marginEnd="2dp"
             android:layout_weight="1"
-            android:backgroundTint="@color/off_white"
+            android:backgroundTint="@color/primary_blue"
+            android:textColor="@color/white"
             android:maxLines="1"
             android:paddingHorizontal="0dp"
             android:text="@string/l1_txt"
             android:textAllCaps="false"
-            android:textColor="@color/black"
             android:textSize="11sp"
-            app:strokeColor="@color/black"
-            app:strokeWidth="1.5dp" />
+            app:cornerRadius="0dp"
+            app:elevation="0dp"
+            android:stateListAnimator="@null"
+            tools:ignore="VisualLintButtonSize" />
 
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/level2_button"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="48dp"
             android:layout_marginEnd="2dp"
             android:layout_weight="1"
-            android:backgroundTint="@color/off_white"
+            android:backgroundTint="@color/primary_blue"
+            android:textColor="@color/white"
             android:maxLines="1"
             android:paddingHorizontal="0dp"
             android:text="@string/l2_txt"
             android:textAllCaps="false"
-            android:textColor="@color/black"
             android:textSize="11sp"
-            app:strokeColor="@color/black"
-            app:strokeWidth="1.5dp" />
+            app:cornerRadius="0dp"
+            app:elevation="0dp"
+            android:stateListAnimator="@null"
+            tools:ignore="VisualLintButtonSize" />
 
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/level3_button"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="48dp"
             android:layout_weight="1"
-            android:backgroundTint="@color/off_white"
+            android:backgroundTint="@color/primary_blue"
+            android:textColor="@color/white"
             android:maxLines="1"
             android:paddingHorizontal="0dp"
             android:text="@string/l3_txt"
             android:textAllCaps="false"
-            android:textColor="@color/black"
             android:textSize="11sp"
-            app:strokeColor="@color/black"
-            app:strokeWidth="1.5dp" />
+            app:cornerRadius="0dp"
+            app:elevation="0dp"
+            android:stateListAnimator="@null"
+            tools:ignore="VisualLintButtonSize" />
 
     </LinearLayout>
 
@@ -152,7 +173,9 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
         android:layout_marginTop="12dp"
+        android:autoText="false"
         android:text="@string/numResults_txt"
+        android:textColor="@color/text_gray"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/buttonLevelContainer" />
 
@@ -168,5 +191,13 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/results"
         tools:listitem="@layout/item_workout" />
+
+    <!-- Footer importado en la parte inferior -->
+    <include
+        android:id="@+id/footer"
+        layout="@layout/footer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

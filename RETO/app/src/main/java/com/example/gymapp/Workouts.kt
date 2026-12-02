@@ -519,6 +519,26 @@ class Workouts : AppCompatActivity() {
             Exercise(0, 3, "Circuito de core", "Plancha, bicicleta y superman encadenados.", "Core", 160)
         )
 
+        //FOOTER
+        // 1. Encontramos el footer completo por su ID
+        val footer = findViewById<View>(R.id.footer)
+
+        // 2. Encontramos los botones dentro del footer
+        val btnNavWorkout = footer.findViewById<android.widget.ImageButton>(R.id.btnNavWorkout)
+        val btnNavProfile = footer.findViewById<android.widget.ImageButton>(R.id.btnNavProfile)
+
+        // 3. Configurar clic en el botón de Workout (foto3)
+        btnNavWorkout.setOnClickListener {
+            // Como ya estamos en Workouts, podemos mostrar un mensaje o recargar
+            Toast.makeText(this, "Ya estás en Workouts", Toast.LENGTH_SHORT).show()
+        }
+
+        // 4. Configurar clic en el botón de Perfil (foto4)
+        btnNavProfile.setOnClickListener {
+            // Aquí abrimos la pantalla de Perfil
+            val intent = Intent(this, Perfil::class.java)
+            startActivity(intent)
+        }
         insertarWorkoutConEjercicios(workoutDao, exerciseDao, workout14, ejerciciosWorkout14)
     }
 }

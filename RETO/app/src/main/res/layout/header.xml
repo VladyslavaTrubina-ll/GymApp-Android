@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="56dp"
-    android:background="@color/main_color"
+    android:background="@color/secondary_blue"
     android:paddingHorizontal="16dp">
 
     <!-- Botón de retroceso a la izquierda -->
@@ -27,15 +27,17 @@
     <!-- Logo centrado en la cabecera -->
     <ImageView
         android:id="@+id/logo"
-        android:layout_width="wrap_content"
-        android:layout_height="40dp"
+        android:layout_width="65dp"
+        android:layout_height="52dp"
         android:adjustViewBounds="true"
-        android:src="@drawable/foto3"
         android:contentDescription="@string/logo"
+        android:src="@drawable/image_sin_fondo"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.498"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="1.0" />
 
     <ImageButton
         android:id="@+id/btnPerfilHeader"
