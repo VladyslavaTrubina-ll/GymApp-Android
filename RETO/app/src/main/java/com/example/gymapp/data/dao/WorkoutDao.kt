@@ -6,6 +6,8 @@ import androidx.room.Insert
 import androidx.room.Query
 import androidx.room.Update
 import com.example.gymapp.data.entity.Workout
+import com.example.gymapp.data.entity.WorkoutWithExerciseCount
+
 @Dao
 interface WorkoutDao {
     @Insert
@@ -17,4 +19,10 @@ interface WorkoutDao {
     @Query("SELECT * FROM t_workout")
     suspend fun getAllWorkouts(): List<Workout>
 
+    @Query("""
+        SELECT t_workout.*, 
+               (SELECT COUNT(*) FROM t_exercise WHERE t_exercise.idWorkout = t_workout.idWorkout) AS exerciseCount 
+        FROM t_workout
+    """)
+    suspend fun getWorkoutsWithExerciseCount(): List<WorkoutWithExerciseCount>
 }
