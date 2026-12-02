@@ -1,7 +1,6 @@
 package com.example.gymapp
 
 import android.content.Intent
-import android.net.Uri
 import android.os.Bundle
 import android.view.View
 import android.widget.TextView
@@ -15,9 +14,11 @@ import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.gymapp.data.AppDatabase
+import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import androidx.core.net.toUri
 
 class Workouts : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -71,7 +72,7 @@ class Workouts : AppCompatActivity() {
                     val adapter = WorkoutAdapter(workoutList) { workout ->
                         if (workout.videoUrl.isNotEmpty()) {
                             try {
-                                val intent = Intent(Intent.ACTION_VIEW, Uri.parse(workout.videoUrl))
+                                val intent = Intent(Intent.ACTION_VIEW, workout.videoUrl.toUri())
                                 startActivity(intent)
                             } catch (_: Exception) {
                                 Toast.makeText(this@Workouts, "No se puede abrir el enlace", Toast.LENGTH_SHORT).show()
@@ -122,6 +123,15 @@ class Workouts : AppCompatActivity() {
             findViewById(R.id.level3_button)
         )
         levelButtons.forEach { it.setOnClickListener(levelClickListener) }
+
+        // Variable local que indica el tipo de usuario (hardcoded por ahora, editable para probar)
+        val tipoUsuario = intent.getStringExtra("tipoUsuario") ?: "Entrenador"
+        val btnCrearWorkout = findViewById<ExtendedFloatingActionButton>(R.id.btnCrearWorkout)
+        if (tipoUsuario == "Entrenador") {
+            btnCrearWorkout.visibility = View.VISIBLE
+        } else {
+            btnCrearWorkout.visibility = View.GONE
+        }
 
         // Carga inicial (Todos los workouts)
         cargarWorkouts()
