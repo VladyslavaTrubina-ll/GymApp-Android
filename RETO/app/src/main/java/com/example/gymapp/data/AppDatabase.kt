@@ -10,6 +10,7 @@ import com.example.gymapp.data.dao.WorkoutDao
 import com.example.gymapp.data.entity.Exercise
 import com.example.gymapp.data.entity.User
 import com.example.gymapp.data.entity.Workout
+import androidx.room.withTransaction
 
 @Database(
     entities = [
