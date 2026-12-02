@@ -1,9 +1,6 @@
 package com.example.gymapp
 
 import android.content.Intent
-import android.graphics.Color
-import android.graphics.Typeface
-import android.content.res.ColorStateList
 import android.os.Bundle
 import android.widget.Button
 import android.widget.CheckBox
@@ -15,9 +12,8 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
 import com.example.gymapp.data.AppDatabase
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
+import androidx.core.content.edit
 
 class Login : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -36,10 +32,15 @@ class Login : AppCompatActivity() {
 
         //Apartado de Remember me
         val prefs = getSharedPreferences("GymAppPrefs", MODE_PRIVATE)
-        val credencialesGuardadas = prefs.getString("correo recordado", null)
+        val correoGuardado = prefs.getString("correo recordado", null)
+        val contrasenaGuardada = prefs.getString("contraseña recordada", null)
 
-        if (credencialesGuardadas != null) {
-            etCorreo.setText(credencialesGuardadas)
+        if (correoGuardado != null) {
+            etCorreo.setText(correoGuardado)
+        }
+
+        if (contrasenaGuardada != null) {
+            etPassword.setText(contrasenaGuardada)
             cbRecuerdame.isChecked = true
         }
 
@@ -57,16 +58,20 @@ class Login : AppCompatActivity() {
                 val usuario = userDAO.getUserByEmail(correo)
 
                 if (usuario != null && usuario.password == pass) {
-                    val esEntrenador = (correo == "entrenador@gym.com")
-                    if (esEntrenador) {
-                        Toast.makeText(this@Login, "Bienvenido entrenador", Toast.LENGTH_SHORT).show()
-                        //val intent = Intent(this, )
-                        //startActivity(intent)
+                    if (cbRecuerdame.isChecked) {
+                        prefs.edit {
+                            putString("correo recordado", correo)
+                            putString("contraseña recordada", pass)
+                        }
                     } else {
-                        Toast.makeText(this@Login, "Bienvenido cliente", Toast.LENGTH_SHORT).show()
-                        val intent = Intent(this@Login, MainActivity::class.java)
-                        startActivity(intent)
+                        prefs.edit {
+                            remove("correo recordado")
+                            remove("contraseña recordada")
+                        }
                     }
+                    Toast.makeText(this@Login, "Bienvenido cliente", Toast.LENGTH_SHORT).show()
+                    val intent = Intent(this@Login, Workouts::class.java)
+                    startActivity(intent)
                     finish()
                 } else {
                     Toast.makeText(this@Login, "Correo o contraseña incorrectos", Toast.LENGTH_SHORT).show()
