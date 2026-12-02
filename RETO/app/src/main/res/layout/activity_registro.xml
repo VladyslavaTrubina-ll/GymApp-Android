@@ -1,162 +1,214 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F1EFE7">
+    android:background="#F1EFE7"
+    tools:context=".Registro">
 
-    <LinearLayout
-        android:layout_width="match_parent"
+    <TextView
+        android:id="@+id/txtRegistro"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:background="#F1EFE7"
-        android:orientation="vertical"
-        android:gravity="center_horizontal"
-        android:padding="24dp">
+        android:text="@string/registro"
+        android:textSize="26sp"
+        android:textStyle="bold"
+        android:textColor="#0D3B66"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="24dp"
+        tools:ignore="TextSizeCheck,VisualLintSystemUi" />
 
-        <TextView
-            android:id="@+id/txtRegistro"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/registro"
-            android:textSize="26sp"
-            android:textStyle="bold"
-            android:textColor="#0D3B66"
-            android:layout_marginBottom="16dp"
-            tools:ignore="TextSizeCheck,VisualLintSystemUi" />
+    <ImageView
+        android:id="@+id/imgFotoPerfil"
+        android:layout_width="80dp"
+        android:layout_height="80dp"
+        android:layout_gravity="center"
+        android:layout_marginTop="12dp"
+        android:contentDescription="@string/foto_de_perfil"
+        android:src="@android:drawable/ic_menu_camera"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/txtRegistro"
+        app:tint="#7A93AC"
+        tools:ignore="ImageContrastCheck" />
 
-        <ImageView
-            android:id="@+id/imgFotoPerfil"
-            android:layout_width="90dp"
-            android:layout_height="90dp"
-            android:layout_gravity="center"
-            android:contentDescription="@string/foto_de_perfil"
-            android:src="@android:drawable/ic_menu_camera"
-            app:tint="#7A93AC"
-            android:layout_marginBottom="12dp" />
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnAnadirFoto"
+        android:layout_width="0dp"
+        android:layout_height="48dp"
+        android:layout_marginTop="12dp"
+        android:backgroundTint="#7A93AC"
+        android:stateListAnimator="@null"
+        android:text="@string/a_adir_foto_de_perfil_opcional"
+        android:textAllCaps="false"
+        android:textColor="#212121"
+        android:textSize="14sp"
+        app:cornerRadius="6dp"
+        app:elevation="0dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/imgFotoPerfil"
+        app:layout_constraintWidth_percent="0.85"
+        tools:ignore="VisualLintButtonSize" />
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnAnadirFoto"
-            android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:backgroundTint="#7A93AC"
-            android:text="@string/a_adir_foto_de_perfil_opcional"
-            android:textColor="#FFFFFF"
-            android:textSize="16sp"
-            android:textAllCaps="false"
-            app:cornerRadius="6dp"
-            app:elevation="0dp"
-            android:stateListAnimator="@null"
-            android:layout_marginBottom="16dp"
-            tools:ignore="VisualLintButtonSize" />
+    <EditText
+        android:id="@+id/txtNombreUsuario"
+        android:layout_width="0dp"
+        android:layout_height="48dp"
+        android:layout_marginTop="8dp"
+        android:autofillHints=""
+        android:hint="@string/nombre_de_usuario"
+        android:inputType="textPersonName"
+        android:textColor="#0D3B66"
+        android:textColorHint="#546E7A"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/btnAnadirFoto"
+        app:layout_constraintWidth_percent="0.85"
+        tools:ignore="VisualLintTextFieldSize" />
 
-        <EditText
-            android:id="@+id/txtNombreUsuario"
-            android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:autofillHints=""
-            android:hint="@string/nombre_de_usuario"
-            android:inputType="textPersonName"
-            android:textColor="#0D3B66"
-            android:textColorHint="#7A93AC"
-            android:layout_marginBottom="8dp"
-            tools:ignore="VisualLintTextFieldSize" />
+    <EditText
+        android:id="@+id/txtNombre"
+        android:layout_width="0dp"
+        android:layout_height="48dp"
+        android:layout_marginTop="8dp"
+        android:autofillHints=""
+        android:hint="@string/nombre"
+        android:inputType="textPersonName"
+        android:textColor="#0D3B66"
+        android:textColorHint="#546E7A"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/txtNombreUsuario"
+        app:layout_constraintWidth_percent="0.85"
+        tools:ignore="VisualLintTextFieldSize" />
 
-        <EditText
-            android:id="@+id/txtNombre"
-            android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:autofillHints=""
-            android:hint="@string/nombre"
-            android:inputType="textPersonName"
-            android:textColor="#0D3B66"
-            android:textColorHint="#7A93AC"
-            android:layout_marginBottom="8dp"
-            tools:ignore="VisualLintTextFieldSize" />
+    <EditText
+        android:id="@+id/txtApellidos"
+        android:layout_width="0dp"
+        android:layout_height="48dp"
+        android:layout_marginTop="8dp"
+        android:autofillHints=""
+        android:hint="@string/apellidos"
+        android:inputType="textPersonName"
+        android:textColor="#0D3B66"
+        android:textColorHint="#546E7A"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/txtNombre"
+        app:layout_constraintWidth_percent="0.85"
+        tools:ignore="VisualLintTextFieldSize" />
 
-        <EditText
-            android:id="@+id/txtApellidos"
-            android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:autofillHints=""
-            android:hint="@string/apellidos"
-            android:inputType="textPersonName"
-            android:textColor="#0D3B66"
-            android:textColorHint="#7A93AC"
-            android:layout_marginBottom="8dp"
-            tools:ignore="VisualLintTextFieldSize" />
+    <EditText
+        android:id="@+id/txtFechaNacimiento"
+        android:layout_width="0dp"
+        android:layout_height="48dp"
+        android:layout_marginTop="8dp"
+        android:autofillHints=""
+        android:hint="@string/fecha_de_nacimiento"
+        android:inputType="date"
+        android:textColor="#0D3B66"
+        android:textColorHint="#546E7A"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/txtApellidos"
+        app:layout_constraintWidth_percent="0.85"
+        tools:ignore="VisualLintTextFieldSize" />
 
-        <EditText
-            android:id="@+id/txtFechaNacimiento"
-            android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:autofillHints=""
-            android:hint="@string/fecha_de_nacimiento"
-            android:inputType="date"
-            android:textColor="#0D3B66"
-            android:textColorHint="#7A93AC"
-            android:layout_marginBottom="8dp"
-            tools:ignore="VisualLintTextFieldSize" />
+    <EditText
+        android:id="@+id/txtCorreoRegistro"
+        android:layout_width="0dp"
+        android:layout_height="48dp"
+        android:layout_marginTop="8dp"
+        android:autofillHints=""
+        android:hint="@string/correo_electr_nico"
+        android:inputType="textEmailAddress"
+        android:textColor="#0D3B66"
+        android:textColorHint="#546E7A"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/txtFechaNacimiento"
+        app:layout_constraintWidth_percent="0.85"
+        tools:ignore="VisualLintTextFieldSize" />
 
-        <EditText
-            android:id="@+id/txtCorreoRegistro"
-            android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:autofillHints=""
-            android:hint="@string/correo_electr_nico"
-            android:inputType="textEmailAddress"
-            android:textColor="#0D3B66"
-            android:textColorHint="#7A93AC"
-            android:layout_marginBottom="8dp"
-            tools:ignore="VisualLintTextFieldSize" />
+    <EditText
+        android:id="@+id/txtContrasenaRegistro"
+        android:layout_width="0dp"
+        android:layout_height="48dp"
+        android:layout_marginTop="8dp"
+        android:autofillHints=""
+        android:hint="@string/contraseña_registro"
+        android:inputType="textPassword"
+        android:textColor="#0D3B66"
+        android:textColorHint="#546E7A"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/txtCorreoRegistro"
+        app:layout_constraintWidth_percent="0.85"
+        tools:ignore="VisualLintTextFieldSize" />
 
-        <EditText
-            android:id="@+id/txtContrasenaRegistro"
-            android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:autofillHints=""
-            android:hint="@string/contraseña_registro"
-            android:inputType="textPassword"
-            android:textColor="#0D3B66"
-            android:textColorHint="#7A93AC"
-            android:layout_marginBottom="8dp"
-            tools:ignore="VisualLintTextFieldSize" />
+    <EditText
+        android:id="@+id/txtConfirmarContrasena"
+        android:layout_width="0dp"
+        android:layout_height="48dp"
+        android:layout_marginTop="8dp"
+        android:autofillHints=""
+        android:hint="@string/confirmar_contrase_a"
+        android:inputType="textPassword"
+        android:textColor="#0D3B66"
+        android:textColorHint="#546E7A"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/txtContrasenaRegistro"
+        app:layout_constraintWidth_percent="0.85"
+        tools:ignore="VisualLintTextFieldSize" />
 
-        <EditText
-            android:id="@+id/txtConfirmarContrasena"
-            android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:autofillHints=""
-            android:hint="@string/confirmar_contrase_a"
-            android:inputType="textPassword"
-            android:textColor="#0D3B66"
-            android:textColorHint="#7A93AC"
-            android:layout_marginBottom="24dp"
-            tools:ignore="VisualLintTextFieldSize" />
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnRegistrar"
+        android:layout_width="0dp"
+        android:layout_height="48dp"
+        android:backgroundTint="#0D3B66"
+        android:text="@string/registrar"
+        android:textColor="#FFFFFF"
+        android:textSize="16sp"
+        android:textAllCaps="false"
+        app:cornerRadius="6dp"
+        app:elevation="0dp"
+        android:stateListAnimator="@null"
+        app:layout_constraintTop_toBottomOf="@+id/txtConfirmarContrasena"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintWidth_percent="0.85"
+        android:layout_marginTop="16dp"
+        tools:ignore="VisualLintButtonSize" />
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnRegistrar"
-            android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:backgroundTint="#0D3B66"
-            android:text="@string/registrar"
-            android:textColor="#FFFFFF"
-            android:textSize="16sp"
-            android:textAllCaps="false"
-            app:cornerRadius="6dp"
-            app:elevation="0dp"
-            android:stateListAnimator="@null"
-            android:layout_marginBottom="16dp"
-            tools:ignore="VisualLintButtonSize" />
+    <TextView
+        android:id="@+id/txtIniciarSesion"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="@string/ya_tienes_una_cuenta_inicia_sesi_n"
+        android:textColor="#546E7A"
+        android:textSize="14sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/btnRegistrar" />
 
-        <TextView
-            android:id="@+id/txtIniciarSesion"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:textColor="#7A7A7A"
-            android:textSize="14sp"
-            android:layout_gravity="center"
-            android:text="@string/ya_tienes_una_cuenta_inicia_sesi_n" />
-    </LinearLayout>
-</ScrollView>
+    <Button
+        android:id="@+id/btnVolver"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:backgroundTint="#0D3B66"
+        android:text="Volver"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.095"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.023" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
