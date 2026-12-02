@@ -192,4 +192,12 @@
         app:layout_constraintTop_toBottomOf="@+id/results"
         tools:listitem="@layout/item_workout" />
 
+    <!-- Footer importado en la parte inferior -->
+    <include
+        android:id="@+id/footer"
+        layout="@layout/footer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent" />
+
 </androidx.constraintlayout.widget.ConstraintLayout>

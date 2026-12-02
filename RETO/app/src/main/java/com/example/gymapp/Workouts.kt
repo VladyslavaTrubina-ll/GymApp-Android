@@ -1,5 +1,6 @@
 package com.example.gymapp
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.TextView
@@ -72,5 +73,25 @@ class Workouts : AppCompatActivity() {
         }
         recyclerView.adapter = adapter
 
+        //FOOTER
+        // 1. Encontramos el footer completo por su ID
+        val footer = findViewById<View>(R.id.footer)
+
+        // 2. Encontramos los botones dentro del footer
+        val btnNavWorkout = footer.findViewById<android.widget.ImageButton>(R.id.btnNavWorkout)
+        val btnNavProfile = footer.findViewById<android.widget.ImageButton>(R.id.btnNavProfile)
+
+        // 3. Configurar clic en el botón de Workout (foto3)
+        btnNavWorkout.setOnClickListener {
+            // Como ya estamos en Workouts, podemos mostrar un mensaje o recargar
+            Toast.makeText(this, "Ya estás en Workouts", Toast.LENGTH_SHORT).show()
+        }
+
+        // 4. Configurar clic en el botón de Perfil (foto4)
+        btnNavProfile.setOnClickListener {
+            // Aquí abrimos la pantalla de Perfil
+            val intent = Intent(this, Perfil::class.java)
+            startActivity(intent)
+        }
     }
 }
