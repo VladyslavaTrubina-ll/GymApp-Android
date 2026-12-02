@@ -256,6 +256,27 @@
                 android:text="ejemplo" />
 
 
+            <TextView
+                android:id="@+id/tvConfirmarContrasena"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="5dp"
+                android:text="Confirmar contraseña" />
+
+            <EditText
+                android:id="@+id/txtConfirmarContrasena"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="10dp"
+                android:layout_marginRight="10dp"
+                android:layout_marginBottom="20dp"
+                android:background="@drawable/bordeedittext"
+                android:elevation="12dp"
+                android:ems="10"
+                android:inputType="textPassword"
+                android:text="ejemplo"/>
+
             <LinearLayout
                 android:id="@+id/layoutBotones"
                 android:layout_width="match_parent"
