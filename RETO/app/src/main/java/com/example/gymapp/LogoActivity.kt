@@ -239,7 +239,7 @@ class LogoActivity : AppCompatActivity() {
             descripcion = "Rutina suave para activar articulaciones al empezar el día.",
             nivel = "Nivel 0",
             videoUrl = "https://www.youtube.com/watch?v=mov001",
-            fotoUrl = ""
+            fotoUrl = "01_movilidad_matinal"
         )
 
         val ejerciciosWorkout1 = listOf(
@@ -262,7 +262,7 @@ class LogoActivity : AppCompatActivity() {
             descripcion = "Estiramientos globales para terminar el día.",
             nivel = "Nivel 0",
             videoUrl = "https://www.youtube.com/watch?v=est002",
-            fotoUrl = ""
+            fotoUrl = "02_estiramientos_suaves"
         )
 
         val ejerciciosWorkout2 = listOf(
@@ -283,7 +283,7 @@ class LogoActivity : AppCompatActivity() {
             descripcion = "Marcha en el sitio con cambios de ritmo.",
             nivel = "Nivel 0",
             videoUrl = "https://www.youtube.com/watch?v=cam003",
-            fotoUrl = ""
+            fotoUrl = "03_caminata_activa"
         )
 
         val ejerciciosWorkout3 = listOf(
@@ -294,7 +294,7 @@ class LogoActivity : AppCompatActivity() {
         insertarWorkoutConEjercicios(workoutDao, exerciseDao, workoutExerciseDao, workout3, ejerciciosWorkout3)
 
         // ==========================================
-        // NIVEL 1 - PILATES CORE
+        // NIVEL 1 - SESIÓN DE PILATES CORE
         // ==========================================
 
         val workout4 = Workout(
@@ -303,7 +303,7 @@ class LogoActivity : AppCompatActivity() {
             descripcion = "Trabajo de zona media con control de la respiración.",
             nivel = "Nivel 1",
             videoUrl = "https://www.youtube.com/watch?v=pil101",
-            fotoUrl = ""
+            fotoUrl = "04_sesion_pilates_core"
         )
 
         val ejerciciosWorkout4 = listOf(
@@ -323,7 +323,7 @@ class LogoActivity : AppCompatActivity() {
             descripcion = "Cardio de bajo impacto para ganar resistencia.",
             nivel = "Nivel 1",
             videoUrl = "https://www.youtube.com/watch?v=car102",
-            fotoUrl = ""
+            fotoUrl = "05_cardio_suave"
         )
 
         val ejerciciosWorkout5 = listOf(
@@ -344,7 +344,7 @@ class LogoActivity : AppCompatActivity() {
             descripcion = "Secuencia fluida de posturas básicas.",
             nivel = "Nivel 1",
             videoUrl = "https://www.youtube.com/watch?v=yog103",
-            fotoUrl = ""
+            fotoUrl = "06_yoga_flow"
         )
 
         val ejerciciosWorkout6 = listOf(
@@ -365,7 +365,7 @@ class LogoActivity : AppCompatActivity() {
             descripcion = "Sentadillas y zancadas para tren inferior.",
             nivel = "Nivel 2",
             videoUrl = "https://www.youtube.com/watch?v=pie201",
-            fotoUrl = ""
+            fotoUrl = "07_fuerza_de_piernas"
         )
 
         val ejerciciosWorkout7 = listOf(
@@ -386,7 +386,7 @@ class LogoActivity : AppCompatActivity() {
             descripcion = "Flexiones y remos para pecho, espalda y brazos.",
             nivel = "Nivel 2",
             videoUrl = "https://www.youtube.com/watch?v=sup202",
-            fotoUrl = ""
+            fotoUrl = "08_tren_superior"
         )
 
         val ejerciciosWorkout8 = listOf(
@@ -407,7 +407,7 @@ class LogoActivity : AppCompatActivity() {
             descripcion = "Plancha dinámica y abdominales con control.",
             nivel = "Nivel 2",
             videoUrl = "https://www.youtube.com/watch?v=cor203",
-            fotoUrl = ""
+            fotoUrl = "09_core_avanzado"
         )
 
         val ejerciciosWorkout9 = listOf(
@@ -428,7 +428,7 @@ class LogoActivity : AppCompatActivity() {
             descripcion = "Intervalos de alta intensidad en poco tiempo.",
             nivel = "Nivel 3",
             videoUrl = "https://www.youtube.com/watch?v=hit301",
-            fotoUrl = ""
+            fotoUrl = "10_hiit_express"
         )
 
         val ejerciciosWorkout10 = listOf(
@@ -449,7 +449,7 @@ class LogoActivity : AppCompatActivity() {
             descripcion = "Series largas de cardio a alta intensidad.",
             nivel = "Nivel 3",
             videoUrl = "https://www.youtube.com/watch?v=car302",
-            fotoUrl = ""
+            fotoUrl = "11_cardio_intenso"
         )
 
         val ejerciciosWorkout11 = listOf(
@@ -470,7 +470,7 @@ class LogoActivity : AppCompatActivity() {
             descripcion = "Circuito de cuerpo entero con peso corporal.",
             nivel = "Nivel 3",
             videoUrl = "https://www.youtube.com/watch?v=fue303",
-            fotoUrl = ""
+            fotoUrl = "12_fuerza_completa"
         )
 
         val ejerciciosWorkout12 = listOf(
@@ -481,5 +481,47 @@ class LogoActivity : AppCompatActivity() {
         )
 
         insertarWorkoutConEjercicios(workoutDao, exerciseDao, workoutExerciseDao, workout12, ejerciciosWorkout12)
+
+        // ==========================================
+        // NIVEL 4 - RETO SPARTAN
+        // ==========================================
+
+        val workout13 = Workout(
+            idWorkout = 0,
+            nombre = "Reto Spartan",
+            descripcion = "Entrenamiento extremo de alta resistencia.",
+            nivel = "Nivel 4",
+            videoUrl = "https://www.youtube.com/watch?v=spa401",
+            fotoUrl = "13_reto_spartan"
+        )
+
+        val ejerciciosWorkout13 = listOf(
+            Exercise(0, 1, "Burpees extremos", "Burpees con salto vertical máximo.", "HIIT", 150),
+            Exercise(0, 2, "Zancadas con salto", "Cambio de pierna explosivo en el aire.", "Fuerza", 120),
+            Exercise(0, 3, "Plancha con toque", "Plancha alternando toques de hombro.", "Core", 90)
+        )
+
+        insertarWorkoutConEjercicios(workoutDao, exerciseDao, workoutExerciseDao, workout13, ejerciciosWorkout13)
+
+        // ==========================================
+        // NIVEL 4 - RESISTENCIA TOTAL
+        // ==========================================
+
+        val workout14 = Workout(
+            idWorkout = 0,
+            nombre = "Resistencia total",
+            descripcion = "Circuito global para llevar tu resistencia al límite.",
+            nivel = "Nivel 4",
+            videoUrl = "https://www.youtube.com/watch?v=res402",
+            fotoUrl = "14_resistencia_total"
+        )
+
+        val ejerciciosWorkout14 = listOf(
+            Exercise(0, 1, "Sprint en el sitio", "Corre a máxima velocidad.", "Cardio", 180),
+            Exercise(0, 2, "Sentadillas con salto", "Sentadillas explosivas continuas.", "Fuerza", 150),
+            Exercise(0, 3, "Saltos de cuerda", "Simulación continua de cuerda.", "Cardio", 120)
+        )
+
+        insertarWorkoutConEjercicios(workoutDao, exerciseDao, workoutExerciseDao, workout14, ejerciciosWorkout14)
     }
 }
