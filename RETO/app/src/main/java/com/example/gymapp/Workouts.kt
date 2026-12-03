@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.view.View
 import android.widget.TextView
 import android.widget.Toast
+import android.widget.ImageButton
 import android.widget.ToggleButton
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -43,6 +44,8 @@ class Workouts : AppCompatActivity() {
         val subheader = findViewById<View>(R.id.subheader)
         val screenTitleTextView = subheader.findViewById<TextView>(R.id.nombrePantalla)
         screenTitleTextView.text = getString(R.string.workouts)
+
+        irPerfil()
 
         // Configuración del RecyclerView y TextView de resultados
         val recyclerView = findViewById<RecyclerView>(R.id.recyclerViewWorkouts)
@@ -135,5 +138,34 @@ class Workouts : AppCompatActivity() {
 
         // Carga inicial (Todos los workouts)
         cargarWorkouts()
+
+        // FOOTER
+        val footer = findViewById<View>(R.id.footer)
+        val btnNavWorkout = footer.findViewById<android.widget.ImageButton>(R.id.btnNavWorkout)
+        val btnNavProfile = footer.findViewById<android.widget.ImageButton>(R.id.btnNavProfile)
+
+        btnNavWorkout.setOnClickListener {
+            Toast.makeText(this, "Ya estás en Workouts", Toast.LENGTH_SHORT).show()
+        }
+
+        btnNavProfile.setOnClickListener {
+            val intent = Intent(this, Perfil::class.java)
+            startActivity(intent)
+        }
+
+
+    }
+
+    private fun irPerfil() {
+        val idUser = intent.getIntExtra("idUser", -1)
+        val btnPerfil = findViewById<ImageButton>(R.id.btnPerfilHeader)
+
+        btnPerfil?.setOnClickListener {
+            val intentPerfil = Intent(this, Perfil::class.java).apply {
+                putExtra("idUser", idUser)
+                putExtra("idVentana", "MainActivity")
+            }
+            startActivity(intentPerfil)
+        }
     }
 }
