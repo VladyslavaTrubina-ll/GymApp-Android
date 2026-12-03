@@ -20,6 +20,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import androidx.core.net.toUri
+import androidx.core.content.edit
 
 class Workouts : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -60,7 +61,11 @@ class Workouts : AppCompatActivity() {
         val screenTitleTextView = subheader.findViewById<TextView>(R.id.nombrePantalla)
         screenTitleTextView.text = getString(R.string.workouts)
         val levelTextView = subheader.findViewById<TextView>(R.id.userLevel)
-        var userlevel = ""
+        val prefs = getSharedPreferences("SesionApp", MODE_PRIVATE)
+        var userlevel = prefs.getString("userLevel", "") ?: ""
+        if (userlevel.isNotEmpty()) {
+            levelTextView.text = userlevel
+        }
 
         irPerfil()
 
@@ -73,12 +78,18 @@ class Workouts : AppCompatActivity() {
         fun cargarWorkouts(nivel: String? = null) {
             lifecycleScope.launch(Dispatchers.IO) {
 
-                //Se obtiene el tipo de usuario ("Entrenador" o "usuario") del usuario logeado si aún está vacío
-                if (tipoUsuario.isEmpty()) {
-                    tipoUsuario = userDao.getUserById(idUser)?.tipoUsuario ?: ""
-                    userlevel = userDao.getUserById(idUser)?.nivel ?: ""
-                    levelTextView.text = userlevel
+                //Se obtiene el tipo de usuario ("Entrenador" o "usuario") y nivel del usuario logeado si aún están vacíos
+                if (tipoUsuario.isEmpty() || userlevel.isEmpty()) {
+                    val user = userDao.getUserById(idUser)
+                    if (tipoUsuario.isEmpty()) {
+                        tipoUsuario = user?.tipoUsuario ?: ""
+                    }
+                    if (userlevel.isEmpty()) {
+                        userlevel = user?.nivel ?: ""
+                        prefs.edit { putString("userLevel", userlevel) }
+                    }
                     withContext(Dispatchers.Main) {
+                        levelTextView.text = userlevel
                         if (tipoUsuario.equals("Entrenador", ignoreCase = true)) {
                             btnCrearWorkout.visibility = View.VISIBLE
                         } else {
@@ -134,6 +145,15 @@ class Workouts : AppCompatActivity() {
                                     }
                                 }
                             }
+                        },
+                        onItemClick = { workout ->
+                            val intent = Intent(this@Workouts, WorkoutDetail::class.java).apply {
+                                putExtra("idUser", idUser)
+                                putExtra("idWorkout", workout.idWorkout)
+                                putExtra("workoutName", workout.title)
+                                putExtra("tipoUsuario", tipoUsuario)
+                            }
+                            startActivity(intent)
                         }
                     )
                     recyclerView.adapter = adapter
