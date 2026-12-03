@@ -13,7 +13,8 @@ class WorkoutAdapter(
     private val tipoUsuario: String = "",
     private val onButtonClick: ((Workout) -> Unit)? = null,
     private val onEditClick: ((Workout) -> Unit)? = null,
-    private val onDeleteClick: ((Workout) -> Unit)? = null
+    private val onDeleteClick: ((Workout) -> Unit)? = null,
+    private val onItemClick: ((Workout) -> Unit)? = null
 ) : RecyclerView.Adapter<WorkoutAdapter.WorkoutViewHolder>() {
 
     class WorkoutViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
@@ -48,6 +49,10 @@ class WorkoutAdapter(
         } else {
             holder.button.visibility = View.VISIBLE
             holder.trainerActionsLayout.visibility = View.GONE
+        }
+
+        holder.itemView.setOnClickListener {
+            onItemClick?.invoke(workout)
         }
 
         holder.button.setOnClickListener {
