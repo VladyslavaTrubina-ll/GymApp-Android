@@ -76,24 +76,6 @@
         app:layout_constraintTop_toBottomOf="@+id/toggleButtonContainer">
 
         <com.google.android.material.button.MaterialButton
-            android:id="@+id/alllevel_button"
-            android:layout_width="0dp"
-            android:layout_height="48dp"
-            android:layout_marginEnd="2dp"
-            android:layout_weight="1"
-            android:backgroundTint="@color/primary_blue"
-            android:textColor="@color/white"
-            android:maxLines="1"
-            android:paddingHorizontal="0dp"
-            android:text="@string/allLevels"
-            android:textAllCaps="false"
-            android:textSize="11sp"
-            app:cornerRadius="0dp"
-            app:elevation="0dp"
-            android:stateListAnimator="@null"
-            tools:ignore="VisualLintButtonSize" />
-
-        <com.google.android.material.button.MaterialButton
             android:id="@+id/level0_button"
             android:layout_width="0dp"
             android:layout_height="48dp"
@@ -191,6 +173,24 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/results"
         tools:listitem="@layout/item_workout" />
+
+    <!-- Botón flotante para crear workout (visible solo para Entrenador) -->
+    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+        android:id="@+id/btnCrearWorkout"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="16dp"
+        android:text="@string/crear_workout"
+        android:textColor="@color/white"
+        android:textAllCaps="false"
+        android:visibility="gone"
+        app:backgroundTint="@color/primary_blue"
+        app:icon="@drawable/ic_add"
+        app:iconTint="@color/white"
+        app:layout_constraintBottom_toTopOf="@+id/footer"
+        app:layout_constraintEnd_toEndOf="parent"
+        tools:visibility="visible" />
 
     <!-- Footer importado en la parte inferior -->
     <include

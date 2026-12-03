@@ -1,11 +1,11 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">GymApp</string>
-    <string name="logo">LOGO</string>
-    <string name="backArrow"><![CDATA[<]]></string>
-    <string name="nombre_pantalla">Nombre_Pantalla</string>
-    <string name="workouts">WORKOUTS</string>
-    <string name="userlevel">Level: 0 </string>
-    <string name="WorkoutFiler_All">Todos</string>
+    <string name="logo" tools:ignore="MissingTranslation">LOGO</string>
+    <string name="backArrow" tools:ignore="MissingTranslation"><![CDATA[<]]></string>
+    <string name="nombre_pantalla" tools:ignore="MissingTranslation">Nombre_Pantalla</string>
+    <string name="workouts" >WORKOUTS</string>
+    <string name="userlevel" >Level: 0 </string>
+    <string name="WorkoutFiler_All" >Todos</string>
     <string name="WorkoutFiler_Completed">Completados</string>
     <string name="allLevels">Todos</string>
     <string name="l0_txt">Nivel 0</string>
@@ -16,6 +16,7 @@
     <string name="numExercices_txt">X Ejercicios</string>
     <string name="workoutName_txt">Workout Name</string>
     <string name="start_btn">ver video</string>
+    <string name="crear_workout">Crear workout</string>
 
     <string name="el_logo_de_nuestra_aplicacion">El logo de nuestra aplicacion</string>
     <string name="login">Login</string>
