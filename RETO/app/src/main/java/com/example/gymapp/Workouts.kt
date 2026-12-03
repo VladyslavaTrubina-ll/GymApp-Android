@@ -32,8 +32,10 @@ class Workouts : AppCompatActivity() {
             insets
         }
 
-        //ID recibido desde login
-        val idUser = intent.getIntExtra("idUser", -1)
+        //ID recibido desde login (Intent o SharedPreferences)
+        val idIntent = intent.getIntExtra("idUser", -1)
+        val idPrefs = getSharedPreferences("SesionApp", MODE_PRIVATE).getInt("idUser", -1)
+        val idUser = if (idIntent != -1) idIntent else idPrefs
         var tipoUsuario = ""
         //conexion a ROOM
         val baseDeDatos = AppDatabase.getDatabase(this)
