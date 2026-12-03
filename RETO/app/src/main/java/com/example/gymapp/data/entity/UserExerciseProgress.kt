@@ -6,7 +6,7 @@ import androidx.room.Index
 
 @Entity(
     tableName = "t_user_exercise_progress",
-    primaryKeys = ["idUser", "idExercise"],
+    primaryKeys = ["idUser", "idWorkout", "idExercise"],
     foreignKeys = [
         ForeignKey(
             entity = User::class,
@@ -15,19 +15,20 @@ import androidx.room.Index
             onDelete = ForeignKey.CASCADE
         ),
         ForeignKey(
-            entity = Exercise::class,
-            parentColumns = ["idExercise"],
-            childColumns = ["idExercise"],
+            entity = WorkoutExercise::class,
+            parentColumns = ["idWorkout", "idExercise"],
+            childColumns = ["idWorkout", "idExercise"],
             onDelete = ForeignKey.CASCADE
         )
     ],
     indices = [
         Index(value = ["idUser"]),
-        Index(value = ["idExercise"])
+        Index(value = ["idWorkout", "idExercise"])
     ]
 )
 data class UserExerciseProgress(
     val idUser: Int,
+    val idWorkout: Int,
     val idExercise: Int,
     val completado: Boolean = false
 )
