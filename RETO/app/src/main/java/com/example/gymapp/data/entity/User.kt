@@ -2,9 +2,15 @@ package com.example.gymapp.data.entity
 
 import androidx.room.ColumnInfo
 import androidx.room.Entity
+import androidx.room.Index
 import androidx.room.PrimaryKey
 
-@Entity(tableName = "t_user")
+@Entity(
+    tableName = "t_user",
+    indices = [
+        Index(value = ["email"], unique = true)
+    ]
+)
 data class User(
     @PrimaryKey(autoGenerate = true) var idUser: Int,
     @ColumnInfo(defaultValue = "NoAsignado")
