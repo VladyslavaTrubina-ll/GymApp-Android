@@ -3,6 +3,11 @@ package com.example.gymapp
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import android.app.AlertDialog
+import android.widget.ArrayAdapter
+import android.widget.EditText
+import android.widget.Spinner
+import com.example.gymapp.data.entity.Workout as WorkoutEntity
 import android.widget.TextView
 import android.widget.Toast
 import android.widget.ImageButton
@@ -67,6 +72,8 @@ class Workouts : AppCompatActivity() {
         recyclerView.layoutManager = LinearLayoutManager(this)
         val tvResults = findViewById<TextView>(R.id.results)
 
+
+
         // Función para cargar los workouts (filtra por nivel o recupera todos si nivel es null)
         fun cargarWorkouts(nivel: String? = null) {
             lifecycleScope.launch(Dispatchers.IO) {
@@ -79,6 +86,7 @@ class Workouts : AppCompatActivity() {
                     withContext(Dispatchers.Main) {
                         if (tipoUsuario.equals("Entrenador", ignoreCase = true)) {
                             btnCrearWorkout.visibility = View.VISIBLE
+
                         } else {
                             btnCrearWorkout.visibility = View.GONE
                         }
@@ -119,25 +127,38 @@ class Workouts : AppCompatActivity() {
                             }
                         },
                         onEditClick = { workout ->
-                            Toast.makeText(this@Workouts, "Editar: ${workout.title}", Toast.LENGTH_SHORT).show()
+                            mostrarDialogoEditar(workout.idWorkout)
                         },
                         onDeleteClick = { workout ->
-                            lifecycleScope.launch(Dispatchers.IO) {
-                                val entityToDelete = workoutDAO.getAllWorkouts().find { it.idWorkout == workout.idWorkout }
-                                if (entityToDelete != null) {
-                                    workoutDAO.deleteWorkout(entityToDelete)
-                                    withContext(Dispatchers.Main) {
-                                        Toast.makeText(this@Workouts, "Workout borrado", Toast.LENGTH_SHORT).show()
-                                        cargarWorkouts()
+                            AlertDialog.Builder(this@Workouts)
+                                .setTitle("Eliminar workout")
+                                .setMessage("¿Estás seguro de que quieres eliminar \"${workout.title}\"?")
+                                .setPositiveButton("Eliminar") { _, _ ->
+                                    lifecycleScope.launch(Dispatchers.IO) {
+                                        val entityToDelete = workoutDAO.getAllWorkouts()
+                                            .find { it.idWorkout == workout.idWorkout }
+                                        if (entityToDelete != null) {
+                                            workoutDAO.deleteWorkout(entityToDelete)
+                                            withContext(Dispatchers.Main) {
+                                                Toast.makeText(
+                                                    this@Workouts,
+                                                    "Workout borrado",
+                                                    Toast.LENGTH_SHORT
+                                                ).show()
+                                                cargarWorkouts()
+                                            }
+                                        }
                                     }
-                                }
-                            }
+                                }.setNegativeButton("Cancelar", null).show()
                         }
                     )
                     recyclerView.adapter = adapter
                 }
             }
         }
+
+
+
 
         // Filtro Workouts - Listeners para botones "Todos" y "completados"
         val toggleButtonAll = findViewById<ToggleButton>(R.id.toggleButton_all)
@@ -195,13 +216,145 @@ class Workouts : AppCompatActivity() {
             val intent = Intent(this, Perfil::class.java)
             startActivity(intent)
         }
+        
+    }
 
+    // Funcion para crear un workout en un dialog
+    private fun crearWorkout() {
+        val baseDeDatos = AppDatabase.getDatabase(this)
+        val workoutDAO = baseDeDatos.workoutDao()
 
+        val vistaDialog: View = layoutInflater.inflate(R.layout.dialog_workouts, null)
+
+        val txtNombreWorkout = vistaDialog.findViewById<EditText>(R.id.txtNombreWorkout)
+        val spinnerNivel = vistaDialog.findViewById<Spinner>(R.id.spNivelWorkout)
+        val txtDescripcion = vistaDialog.findViewById<EditText>(R.id.txtDescripcionWorkout)
+        val txtUrlVideo = vistaDialog.findViewById<EditText>(R.id.txtVideoWorkout)
+
+        val niveles = listOf(
+            getString(R.string.l0_txt),
+            getString(R.string.l1_txt),
+            getString(R.string.l2_txt),
+            getString(R.string.l3_txt)
+        )
+        val adapterSpinner = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, niveles)
+        spinnerNivel.adapter = adapterSpinner
+
+        AlertDialog.Builder(this)
+            .setTitle("Nuevo workout")
+            .setView(vistaDialog)
+            .setPositiveButton("Guardar") { _, _ -> // esto es para ignorar los parametros de entrada de una funcion lambda en caso de no usarla
+                val nombre = txtNombreWorkout.text.toString().trim()
+                val nivel = spinnerNivel.selectedItem.toString()
+                val descripcion = txtDescripcion.text.toString().trim()
+                val urlVideo = txtUrlVideo.text.toString().trim()
+
+                if (nombre.isEmpty()) {
+                    Toast.makeText(this, "El nombre es obligatorio", Toast.LENGTH_SHORT).show()
+                    return@setPositiveButton // salimos de este bloque del botón Guardar ahora mismo y las lineas de abajo no se ejecutan
+                }
+
+                lifecycleScope.launch(Dispatchers.IO) {
+                    // se crea workout
+                    val nuevoWorkout = WorkoutEntity(
+                        idWorkout = 0,
+                        nombre = nombre,
+                        descripcion = descripcion,
+                        nivel = nivel,
+                        videoUrl = urlVideo,
+                        fotoUrl = ""
+                    )
+                    val idInsertado = workoutDAO.insertWorkout(nuevoWorkout)
+                    withContext(Dispatchers.Main) {
+                        if (idInsertado > 0) {
+                            Toast.makeText(this@Workouts, "Workout creado", Toast.LENGTH_SHORT).show()
+                            recreate()
+                        }
+                    }
+                }
+            }
+            .setNegativeButton("Cancelar", null)
+            .show()
+    }
+
+    //Función para modificar un workout en dialog
+    private fun mostrarDialogoEditar(idWorkout: Int) {
+        val baseDeDatos = AppDatabase.getDatabase(this)
+        val workoutDAO = baseDeDatos.workoutDao()
+
+        lifecycleScope.launch(Dispatchers.IO) {
+            val workoutEditado = workoutDAO.getAllWorkouts().find {
+                    workout -> workout.idWorkout == idWorkout
+            }
+            withContext(Dispatchers.Main) {
+                if (workoutEditado == null) {
+                    return@withContext
+                }
+
+                val vistaDialog: View = layoutInflater.inflate(R.layout.dialog_workouts, null)
+
+                val txtNombreWorkout = vistaDialog.findViewById<EditText>(R.id.txtNombreWorkout)
+                val spinnerNivel = vistaDialog.findViewById<Spinner>(R.id.spNivelWorkout)
+                val txtDescripcion = vistaDialog.findViewById<EditText>(R.id.txtDescripcionWorkout)
+                val txtUrlVideo = vistaDialog.findViewById<EditText>(R.id.txtVideoWorkout)
+
+                val niveles = listOf(
+                    getString(R.string.l0_txt),
+                    getString(R.string.l1_txt),
+                    getString(R.string.l2_txt),
+                    getString(R.string.l3_txt)
+                )
+                val adapterSpinner = ArrayAdapter(this@Workouts, android.R.layout.simple_spinner_dropdown_item, niveles)
+                spinnerNivel.adapter = adapterSpinner
+
+                // Rellenamos los campos con el workout a editar
+                txtNombreWorkout.setText(workoutEditado.nombre)
+                txtDescripcion.setText(workoutEditado.descripcion)
+                txtUrlVideo.setText(workoutEditado.videoUrl)
+                val posicionNivel = niveles.indexOf(workoutEditado.nivel)
+                if (posicionNivel >= 0) {
+                    spinnerNivel.setSelection(posicionNivel)
+                }
+
+                AlertDialog.Builder(this@Workouts)
+                    .setTitle("Editar Workout")
+                    .setView(vistaDialog)
+                    .setPositiveButton("Guardar") { _, _ ->
+                        val nombre = txtNombreWorkout.text.toString().trim()
+                        val nivel = spinnerNivel.selectedItem.toString()
+                        val descripcion = txtDescripcion.text.toString().trim()
+                        val urlVideo = txtUrlVideo.text.toString().trim()
+
+                        if (nombre.isEmpty()) {
+                            Toast.makeText(this@Workouts, "El nombre es obligatorio", Toast.LENGTH_SHORT).show()
+                            return@setPositiveButton
+                        }
+
+                        lifecycleScope.launch(Dispatchers.IO) {
+                            val workoutActualizado = workoutEditado.copy(
+                                nombre = nombre,
+                                nivel = nivel,
+                                descripcion = descripcion,
+                                videoUrl = urlVideo
+                            )
+                            val filasActualizadas = workoutDAO.updateWorkout(workoutActualizado)
+                            withContext(Dispatchers.Main) {
+                                if (filasActualizadas > 0) {
+                                    Toast.makeText(this@Workouts, "Workout actualizado", Toast.LENGTH_SHORT).show()
+                                    recreate()
+                                }
+                            }
+                        }
+                    }
+                    .setNegativeButton("Cancelar", null)
+                    .show()
+            }
+        }
     }
 
     private fun irPerfil() {
         val idUser = intent.getIntExtra("idUser", -1)
-        val btnPerfil = findViewById<ImageButton>(R.id.btnPerfilHeader)
+        val btnPerfil = findViewById<ImageButton>(R.id.btnNavProfile)
 
         btnPerfil?.setOnClickListener {
             val intentPerfil = Intent(this, Perfil::class.java).apply {
