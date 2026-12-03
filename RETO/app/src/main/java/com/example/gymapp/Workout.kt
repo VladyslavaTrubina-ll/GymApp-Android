@@ -1,6 +1,7 @@
 package com.example.gymapp
 
 data class Workout(
+    val idWorkout: Int = 0,
     val title: String,
     val exercises: String = "",
     val level: String,
