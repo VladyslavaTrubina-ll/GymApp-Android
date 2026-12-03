@@ -2,6 +2,7 @@ package com.example.gymapp
 
 import android.app.DatePickerDialog
 import android.Manifest
+import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.os.Bundle
@@ -230,6 +231,21 @@ class Perfil : AppCompatActivity() {
                     AppCompatDelegate.setApplicationLocales(locales)
                 }
                 .show()
+        }
+
+        // FOOTER
+        val footer = findViewById<View>(R.id.footer)
+        val btnNavWorkout = footer.findViewById<android.widget.ImageButton>(R.id.btnNavWorkout)
+        val btnNavProfile = footer.findViewById<android.widget.ImageButton>(R.id.btnNavProfile)
+
+        btnNavWorkout.setOnClickListener {
+            val intent = Intent(this, Workouts::class.java)
+            startActivity(intent)
+            finish()
+        }
+
+        btnNavProfile.setOnClickListener {
+            Toast.makeText(this, "Ya estás en Perfil", Toast.LENGTH_SHORT).show()
         }
     }
 
