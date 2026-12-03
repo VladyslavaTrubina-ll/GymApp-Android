@@ -38,7 +38,7 @@
             android:textColor="@color/black"
             android:textSize="16sp"
             android:textStyle="bold"
-            app:layout_constraintEnd_toStartOf="@+id/workoutButton"
+            app:layout_constraintEnd_toStartOf="@+id/rightBarrier"
             app:layout_constraintStart_toEndOf="@+id/workoutIcon"
             app:layout_constraintTop_toTopOf="parent" />
 
@@ -69,7 +69,7 @@
             app:layout_constraintStart_toEndOf="@+id/workoutLevel"
             app:layout_constraintTop_toTopOf="@+id/workoutLevel" />
 
-        <!-- Botón a la derecha con icono de Play y color rojo YouTube -->
+        <!-- Botón Ver Video (Clientes) -->
         <Button
             android:id="@+id/workoutButton"
             android:layout_width="wrap_content"
@@ -84,6 +84,48 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
+
+        <!-- Botões de Entrenador (Editar y Borrar) -->
+        <LinearLayout
+            android:id="@+id/trainerActionsLayout"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <Button
+                android:id="@+id/btnEditWorkout"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginEnd="6dp"
+                android:backgroundTint="@color/primary_blue"
+                android:contentDescription="Editar"
+                app:icon="@drawable/ic_edit"
+                app:iconGravity="textStart"
+                app:iconPadding="0dp"
+                app:iconTint="@color/white" />
+
+            <Button
+                android:id="@+id/btnDeleteWorkout"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:backgroundTint="@color/youtube_red"
+                android:contentDescription="Borrar"
+                app:icon="@drawable/ic_delete"
+                app:iconGravity="textStart"
+                app:iconPadding="0dp"
+                app:iconTint="@color/white" />
+        </LinearLayout>
+
+        <androidx.constraintlayout.widget.Barrier
+            android:id="@+id/rightBarrier"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:barrierDirection="start"
+            app:constraint_referenced_ids="workoutButton,trainerActionsLayout" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

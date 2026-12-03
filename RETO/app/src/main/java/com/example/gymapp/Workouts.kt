@@ -32,18 +32,33 @@ class Workouts : AppCompatActivity() {
             insets
         }
 
+        //ID recibido desde login
+        val idUser = intent.getIntExtra("idUser", -1)
+        var tipoUsuario = ""
+        //conexion a ROOM
         val baseDeDatos = AppDatabase.getDatabase(this)
         val workoutDAO = baseDeDatos.workoutDao()
+        val userDao = baseDeDatos.userDao()
 
-        // Ocultamos el arrow back(para volver)
+        val btnCrearWorkout = findViewById<ExtendedFloatingActionButton>(R.id.btnCrearWorkout)
+        btnCrearWorkout.visibility = View.GONE
+
+        // Mostramos la flecha de volver y configuramos su acción para regresar al Login
         val header = findViewById<View>(R.id.header)
         val titleTextView = header.findViewById<TextView>(R.id.backArrow)
-        titleTextView.visibility = View.GONE // Oculta la flecha
+        titleTextView.visibility = View.VISIBLE
+        titleTextView.setOnClickListener {
+            val intent = Intent(this, Login::class.java)
+            startActivity(intent)
+            finish()
+        }
 
         // Cambio de titulo en subheader
         val subheader = findViewById<View>(R.id.subheader)
         val screenTitleTextView = subheader.findViewById<TextView>(R.id.nombrePantalla)
         screenTitleTextView.text = getString(R.string.workouts)
+        val levelTextView = subheader.findViewById<TextView>(R.id.userLevel)
+        var userlevel = ""
 
         irPerfil()
 
@@ -55,6 +70,21 @@ class Workouts : AppCompatActivity() {
         // Función para cargar los workouts (filtra por nivel o recupera todos si nivel es null)
         fun cargarWorkouts(nivel: String? = null) {
             lifecycleScope.launch(Dispatchers.IO) {
+
+                //Se obtiene el tipo de usuario ("Entrenador" o "usuario") del usuario logeado si aún está vacío
+                if (tipoUsuario.isEmpty()) {
+                    tipoUsuario = userDao.getUserById(idUser)?.tipoUsuario ?: ""
+                    userlevel = userDao.getUserById(idUser)?.nivel ?: ""
+                    levelTextView.text = userlevel
+                    withContext(Dispatchers.Main) {
+                        if (tipoUsuario.equals("Entrenador", ignoreCase = true)) {
+                            btnCrearWorkout.visibility = View.VISIBLE
+                        } else {
+                            btnCrearWorkout.visibility = View.GONE
+                        }
+                    }
+                }
+
                 val dbWorkouts = if (nivel.isNullOrEmpty()) {
                     workoutDAO.getWorkoutsWithExerciseCount()
                 } else {
@@ -63,6 +93,7 @@ class Workouts : AppCompatActivity() {
 
                 val workoutList = dbWorkouts.map { item ->
                     Workout(
+                        idWorkout = item.idWorkout,
                         title = item.nombre,
                         exercises = "${item.exerciseCount} Ejercicios",
                         level = item.nivel,
@@ -72,18 +103,37 @@ class Workouts : AppCompatActivity() {
 
                 withContext(Dispatchers.Main) {
                     tvResults.text = "${workoutList.size} ${getString(R.string.numResults_txt)}"
-                    val adapter = WorkoutAdapter(workoutList) { workout ->
-                        if (workout.videoUrl.isNotEmpty()) {
-                            try {
-                                val intent = Intent(Intent.ACTION_VIEW, workout.videoUrl.toUri())
-                                startActivity(intent)
-                            } catch (_: Exception) {
-                                Toast.makeText(this@Workouts, "No se puede abrir el enlace", Toast.LENGTH_SHORT).show()
+                    val adapter = WorkoutAdapter(
+                        workoutList = workoutList,
+                        tipoUsuario = tipoUsuario,
+                        onButtonClick = { workout ->
+                            if (workout.videoUrl.isNotEmpty()) {
+                                try {
+                                    val intent = Intent(Intent.ACTION_VIEW, workout.videoUrl.toUri())
+                                    startActivity(intent)
+                                } catch (_: Exception) {
+                                    Toast.makeText(this@Workouts, "No se puede abrir el enlace", Toast.LENGTH_SHORT).show()
+                                }
+                            } else {
+                                Toast.makeText(this@Workouts, "No hay video disponible para ${workout.title}", Toast.LENGTH_SHORT).show()
                             }
-                        } else {
-                            Toast.makeText(this@Workouts, "No hay video disponible para ${workout.title}", Toast.LENGTH_SHORT).show()
+                        },
+                        onEditClick = { workout ->
+                            Toast.makeText(this@Workouts, "Editar: ${workout.title}", Toast.LENGTH_SHORT).show()
+                        },
+                        onDeleteClick = { workout ->
+                            lifecycleScope.launch(Dispatchers.IO) {
+                                val entityToDelete = workoutDAO.getAllWorkouts().find { it.idWorkout == workout.idWorkout }
+                                if (entityToDelete != null) {
+                                    workoutDAO.deleteWorkout(entityToDelete)
+                                    withContext(Dispatchers.Main) {
+                                        Toast.makeText(this@Workouts, "Workout borrado", Toast.LENGTH_SHORT).show()
+                                        cargarWorkouts()
+                                    }
+                                }
+                            }
                         }
-                    }
+                    )
                     recyclerView.adapter = adapter
                 }
             }
@@ -127,14 +177,7 @@ class Workouts : AppCompatActivity() {
         )
         levelButtons.forEach { it.setOnClickListener(levelClickListener) }
 
-        // Variable local que indica el tipo de usuario (hardcoded por ahora, editable para probar)
-        val tipoUsuario = intent.getStringExtra("tipoUsuario") ?: "Entrenador"
-        val btnCrearWorkout = findViewById<ExtendedFloatingActionButton>(R.id.btnCrearWorkout)
-        if (tipoUsuario == "Entrenador") {
-            btnCrearWorkout.visibility = View.VISIBLE
-        } else {
-            btnCrearWorkout.visibility = View.GONE
-        }
+
 
         // Carga inicial (Todos los workouts)
         cargarWorkouts()
