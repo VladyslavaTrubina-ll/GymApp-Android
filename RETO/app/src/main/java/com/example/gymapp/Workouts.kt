@@ -42,10 +42,15 @@ class Workouts : AppCompatActivity() {
         val btnCrearWorkout = findViewById<ExtendedFloatingActionButton>(R.id.btnCrearWorkout)
         btnCrearWorkout.visibility = View.GONE
 
-        // Ocultamos el arrow back(para volver)
+        // Mostramos la flecha de volver y configuramos su acción para regresar al Login
         val header = findViewById<View>(R.id.header)
         val titleTextView = header.findViewById<TextView>(R.id.backArrow)
-        titleTextView.visibility = View.GONE // Oculta la flecha
+        titleTextView.visibility = View.VISIBLE
+        titleTextView.setOnClickListener {
+            val intent = Intent(this, Login::class.java)
+            startActivity(intent)
+            finish()
+        }
 
         // Cambio de titulo en subheader
         val subheader = findViewById<View>(R.id.subheader)
