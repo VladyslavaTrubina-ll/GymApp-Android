@@ -53,10 +53,6 @@
             android:name=".Perfil"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".AcivityBase"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
 
         <!-- 5. Pantalla de Workouts -->
         <activity
