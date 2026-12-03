@@ -59,6 +59,12 @@
     <string name="idiomaOption">Español ❯</string>
     <string name="perfil" tools:ignore="MissingTranslation">Perfil</string>
 
+    <string-array name="niveles_workout">
+        <item>Principiante</item>
+        <item>Intermedio</item>
+        <item>Avanzado</item>
+    </string-array>
+
 
     <!-- Dialogo -->
     <string name="dialogo_titulo_tema">Elige un tema</string>
