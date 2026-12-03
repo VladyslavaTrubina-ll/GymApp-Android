@@ -91,10 +91,6 @@ class Perfil : AppCompatActivity() {
             pedirPermiso.launch(Manifest.permission.CAMERA)
         }
 
-        // Ocultamos el icono de perfil en esta pantalla
-        val header = findViewById<View>(R.id.header)
-        header?.findViewById<ImageButton>(R.id.btnPerfilHeader)?.visibility = View.GONE
-
         //
         val idIntent = intent.getIntExtra("idUser", -1)
         val idPrefs = getSharedPreferences("SesionApp", MODE_PRIVATE).getInt("idUser", -1)
