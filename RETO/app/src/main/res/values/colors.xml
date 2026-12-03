@@ -15,5 +15,10 @@
     <color name="texto_secundario">#49454F</color>
 
     <color name="icono_perfil">#222222</color>
+    <!-- Colores de la paleta del Login y Registro -->
+    <color name="primary_blue">#0D3B66</color>
+    <color name="secondary_blue">#7A93AC</color>
+    <color name="login_background">#F3EFEA</color>
+    <color name="text_gray">#7A7A7A</color>
 
 </resources>
