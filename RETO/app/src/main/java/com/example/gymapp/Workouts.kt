@@ -216,66 +216,7 @@ class Workouts : AppCompatActivity() {
             val intent = Intent(this, Perfil::class.java)
             startActivity(intent)
         }
-
-        // Funcion para crear un workout en un dialog
-        fun crearWorkout() {
-            val vistaDialog: View = layoutInflater.inflate(R.layout.dialog_workouts, null)
-
-            val txtNombreWorkout = vistaDialog.findViewById<EditText>(R.id.txtNombreWorkout)
-            val spinnerNivel = vistaDialog.findViewById<Spinner>(R.id.spNivelWorkout)
-            val txtDescripcion = vistaDialog.findViewById<EditText>(R.id.txtDescripcionWorkout)
-            val txtUrlVideo = vistaDialog.findViewById<EditText>(R.id.txtVideoWorkout)
-
-            val niveles = listOf(
-                getString(R.string.l0_txt),
-                getString(R.string.l1_txt),
-                getString(R.string.l2_txt),
-                getString(R.string.l3_txt)
-            )
-            val adapterSpinner = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, niveles)
-            spinnerNivel.adapter = adapterSpinner
-
-            AlertDialog.Builder(this)
-                .setTitle("Nuevo workout")
-                .setView(vistaDialog)
-                .setPositiveButton("Guardar") { _, _ -> // esto es para ignorar los parametros de entrada de una funcion lambda en caso de no usarla
-                    val nombre = txtNombreWorkout.text.toString().trim()
-                    val nivel = spinnerNivel.selectedItem.toString()
-                    val descripcion = txtDescripcion.text.toString().trim()
-                    val urlVideo = txtUrlVideo.text.toString().trim()
-
-                    if (nombre.isEmpty()) {
-                        Toast.makeText(this, "El nombre es obligatorio", Toast.LENGTH_SHORT).show()
-                        return@setPositiveButton // salimos de este bloque del botón Guardar ahora mismo y las lineas de abajo no se ejecutan
-                    }
-
-                    lifecycleScope.launch(Dispatchers.IO) {
-                        // se crea workout
-                        val nuevoWorkout = WorkoutEntity(
-                            idWorkout = 0,
-                            nombre = nombre,
-                            descripcion = descripcion,
-                            nivel = nivel,
-                            videoUrl = urlVideo,
-                            fotoUrl = ""
-                        )
-                        val idInsertado = workoutDAO.insertWorkout(nuevoWorkout)
-                        withContext(Dispatchers.Main) {
-                            if (idInsertado > 0) {
-                                Toast.makeText(this@Workouts, "Workout creado", Toast.LENGTH_SHORT).show()
-                                cargarWorkouts()
-                            }
-                        }
-                    }
-                }
-                .setNegativeButton("Cancelar", null)
-                .show()
-        }
-
-        btnCrearWorkout.setOnClickListener {
-            crearWorkout()
-        }
-
+        
     }
 
     // Funcion para crear un workout en un dialog
