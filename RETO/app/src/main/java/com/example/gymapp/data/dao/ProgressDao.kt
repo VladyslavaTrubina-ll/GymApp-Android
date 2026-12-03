@@ -46,7 +46,8 @@ interface ProgressDao {
      * recuentos y rangos de ejercicios de este DAO.
      *
      * Métodos de ROOM: upsertWorkoutProgress(progress) y upsertExerciseProgress(progress).
-     * Parámetros: progreso con idUser de sesión y un idWorkout o idExercise existente.
+     * Parámetros: progreso de workout con idUser + idWorkout o progreso de ejercicio con
+     * idUser + idWorkout + idExercise perteneciente a una asociación existente.
      * Resultado esperado: inserción si no existe la clave compuesta o actualización si existe.
      * Gestión de errores: una FK inválida produce una excepción; relanzar CancellationException
      * y no convertir un fallo transaccional en un resultado correcto.
@@ -73,11 +74,14 @@ interface ProgressDao {
     @Query(
         """
         SELECT * FROM t_user_exercise_progress
-        WHERE idUser = :idUser AND idExercise = :idExercise
+        WHERE idUser = :idUser
+          AND idWorkout = :idWorkout
+          AND idExercise = :idExercise
         """
     )
     suspend fun getExerciseProgress(
         idUser: Int,
+        idWorkout: Int,
         idExercise: Int
     ): UserExerciseProgress?
 
@@ -104,19 +108,22 @@ interface ProgressDao {
     @Query(
         """
         SELECT e.idExercise,
-               e.idWorkout,
-               e.orden,
+               we.idWorkout,
+               we.orden,
                e.nombre,
                e.descripcion,
                e.tipo,
                e.tiempoEstimado,
                COALESCE(p.completado, 0) AS completado
-        FROM t_exercise AS e
+        FROM t_workout_exercise AS we
+        INNER JOIN t_exercise AS e
+          ON e.idExercise = we.idExercise
         LEFT JOIN t_user_exercise_progress AS p
-          ON p.idExercise = e.idExercise
+          ON p.idWorkout = we.idWorkout
+         AND p.idExercise = we.idExercise
          AND p.idUser = :idUser
-        WHERE e.idWorkout = :idWorkout
-        ORDER BY e.orden
+        WHERE we.idWorkout = :idWorkout
+        ORDER BY we.orden
         """
     )
     suspend fun getExercisesWithProgress(
@@ -152,23 +159,24 @@ interface ProgressDao {
                w.nivel,
                w.videoUrl,
                w.fotoUrl,
-               COUNT(e.idExercise) AS totalEjercicios,
+               COUNT(we.idExercise) AS totalEjercicios,
                COALESCE(SUM(CASE WHEN ep.completado = 1 THEN 1 ELSE 0 END), 0)
                    AS ejerciciosCompletados,
                CASE
-                   WHEN COUNT(e.idExercise) = 0 THEN 0
+                   WHEN COUNT(we.idExercise) = 0 THEN 0
                    ELSE CAST(
                        100 * SUM(CASE WHEN ep.completado = 1 THEN 1 ELSE 0 END)
-                       / COUNT(e.idExercise)
+                       / COUNT(we.idExercise)
                        AS INTEGER
                    )
                END AS porcentaje,
                COALESCE(MAX(wp.completado), 0) AS completado
         FROM t_workout AS w
-        LEFT JOIN t_exercise AS e
-          ON e.idWorkout = w.idWorkout
+        LEFT JOIN t_workout_exercise AS we
+          ON we.idWorkout = w.idWorkout
         LEFT JOIN t_user_exercise_progress AS ep
-          ON ep.idExercise = e.idExercise
+          ON ep.idWorkout = we.idWorkout
+         AND ep.idExercise = we.idExercise
          AND ep.idUser = :idUser
         LEFT JOIN t_user_workout_progress AS wp
           ON wp.idWorkout = w.idWorkout
@@ -192,23 +200,24 @@ interface ProgressDao {
                w.nivel,
                w.videoUrl,
                w.fotoUrl,
-               COUNT(e.idExercise) AS totalEjercicios,
+               COUNT(we.idExercise) AS totalEjercicios,
                COALESCE(SUM(CASE WHEN ep.completado = 1 THEN 1 ELSE 0 END), 0)
                    AS ejerciciosCompletados,
                CASE
-                   WHEN COUNT(e.idExercise) = 0 THEN 0
+                   WHEN COUNT(we.idExercise) = 0 THEN 0
                    ELSE CAST(
                        100 * SUM(CASE WHEN ep.completado = 1 THEN 1 ELSE 0 END)
-                       / COUNT(e.idExercise)
+                       / COUNT(we.idExercise)
                        AS INTEGER
                    )
                END AS porcentaje,
                COALESCE(MAX(wp.completado), 0) AS completado
         FROM t_workout AS w
-        LEFT JOIN t_exercise AS e
-          ON e.idWorkout = w.idWorkout
+        LEFT JOIN t_workout_exercise AS we
+          ON we.idWorkout = w.idWorkout
         LEFT JOIN t_user_exercise_progress AS ep
-          ON ep.idExercise = e.idExercise
+          ON ep.idWorkout = we.idWorkout
+         AND ep.idExercise = we.idExercise
          AND ep.idUser = :idUser
         LEFT JOIN t_user_workout_progress AS wp
           ON wp.idWorkout = w.idWorkout
@@ -228,16 +237,15 @@ interface ProgressDao {
     @Query(
         """
         SELECT COUNT(*)
-        FROM t_user_exercise_progress AS p
-        INNER JOIN t_exercise AS e ON e.idExercise = p.idExercise
-        WHERE p.idUser = :idUser
-          AND e.idWorkout = :idWorkout
-          AND p.completado = 1
+        FROM t_user_exercise_progress
+        WHERE idUser = :idUser
+          AND idWorkout = :idWorkout
+          AND completado = 1
         """
     )
     suspend fun countCompletedExercises(idUser: Int, idWorkout: Int): Int
 
-    @Query("SELECT COUNT(*) FROM t_exercise WHERE idWorkout = :idWorkout")
+    @Query("SELECT COUNT(*) FROM t_workout_exercise WHERE idWorkout = :idWorkout")
     suspend fun countExercises(idWorkout: Int): Int
 
     @Query(
@@ -250,7 +258,7 @@ interface ProgressDao {
 
     @Query(
         """
-        SELECT idExercise FROM t_exercise
+        SELECT idExercise FROM t_workout_exercise
         WHERE idWorkout = :idWorkout AND orden <= :orden
         ORDER BY orden
         """
@@ -259,7 +267,7 @@ interface ProgressDao {
 
     @Query(
         """
-        SELECT idExercise FROM t_exercise
+        SELECT idExercise FROM t_workout_exercise
         WHERE idWorkout = :idWorkout AND orden >= :orden
         ORDER BY orden
         """
@@ -268,7 +276,7 @@ interface ProgressDao {
 
     @Query(
         """
-        SELECT idExercise FROM t_exercise
+        SELECT idExercise FROM t_workout_exercise
         WHERE idWorkout = :idWorkout
         ORDER BY orden
         """
@@ -286,8 +294,14 @@ interface ProgressDao {
     @Query(
         """
         DELETE FROM t_user_exercise_progress
-        WHERE idUser = :idUser AND idExercise = :idExercise
+        WHERE idUser = :idUser
+          AND idWorkout = :idWorkout
+          AND idExercise = :idExercise
         """
     )
-    suspend fun deleteExerciseProgress(idUser: Int, idExercise: Int): Int
+    suspend fun deleteExerciseProgress(
+        idUser: Int,
+        idWorkout: Int,
+        idExercise: Int
+    ): Int
 }
