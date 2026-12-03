@@ -14,9 +14,11 @@ import com.example.gymapp.data.AppDatabase
 import com.example.gymapp.data.dao.ExerciseDao
 import com.example.gymapp.data.dao.UserDao
 import com.example.gymapp.data.dao.WorkoutDao
+import com.example.gymapp.data.dao.WorkoutExerciseDao
 import com.example.gymapp.data.entity.Exercise
 import com.example.gymapp.data.entity.User
 import com.example.gymapp.data.entity.Workout
+import com.example.gymapp.data.entity.WorkoutExercise
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlin.coroutines.cancellation.CancellationException
@@ -90,7 +92,8 @@ class LogoActivity : AppCompatActivity() {
 
                     insertarWorkoutsPrueba(
                         db.workoutDao(),
-                        db.exerciseDao()
+                        db.exerciseDao(),
+                        db.workoutExerciseDao()
                     )
                 }
 
@@ -181,6 +184,7 @@ class LogoActivity : AppCompatActivity() {
 
         workoutDao: WorkoutDao,
         exerciseDao: ExerciseDao,
+        workoutExerciseDao: WorkoutExerciseDao,
         workout: Workout,
         ejercicios: List<Exercise>
 
@@ -201,111 +205,28 @@ class LogoActivity : AppCompatActivity() {
 
         val idWorkout = workoutDao.insertWorkout(workout).toInt()
 
-        // Insertamos sus ejercicios
+        // Insertamos sus ejercicios y su relación en t_workout_exercise
 
         for (ejercicio in ejercicios) {
 
             ejercicio.idWorkout = idWorkout
 
-            exerciseDao.insertExercise(ejercicio)
+            val idExercise = exerciseDao.insertExercise(ejercicio).toInt()
 
+            workoutExerciseDao.insertWorkoutExercise(
+                WorkoutExercise(
+                    idWorkout = idWorkout,
+                    idExercise = idExercise,
+                    orden = ejercicio.ordenInicial
+                )
+            )
         }
     }
 
-//    private suspend fun insertarWorkoutsPrueba(
-//
-//        workoutDao: WorkoutDao,
-//        exerciseDao: ExerciseDao
-//
-//    ) {
-//
-//        // ==========================================
-//        // NIVEL 0 - MOVILIDAD MATINAL
-//        // ==========================================
-//
-//        val workout1 = Workout(
-//
-//            idWorkout = 0,
-//            nombre = "Movilidad matinal",
-//            descripcion = "Rutina suave para activar articulaciones al empezar el día.",
-//            nivel = "Nivel 0",
-//            videoUrl = "https://www.youtube.com/watch?v=mov001",
-//            fotoUrl = ""
-//
-//        )
-//
-//        val ejerciciosWorkout1 = listOf(
-//
-//            // Ejercicio original de Firebase
-//
-//            Exercise(
-//                0,
-//                1,
-//                "Círculos de cadera",
-//                "Gira la cadera en círculos amplios.",
-//                "Movilidad",
-//                90
-//            ),
-//
-//            // Ejercicio original de Firebase
-//
-//            Exercise(
-//                0,
-//                2,
-//                "Rotación de hombros",
-//                "Hombros hacia atrás con el brazo extendido.",
-//                "Movilidad",
-//                80
-//            ),
-//
-//            // Ejercicio original de Firebase
-//
-//            Exercise(
-//                0,
-//                3,
-//                "Gato-vaca",
-//                "Alterna la espalda arqueada y redondeada.",
-//                "Movilidad",
-//                120
-//            ),
-//
-//            // Ejercicio adicional propuesto
-//
-//            Exercise(
-//                0,
-//                4,
-//                "Rotación de tobillos",
-//                "Realiza círculos suaves con cada tobillo.",
-//                "Movilidad",
-//                90
-//            ),
-//
-//            // Ejercicio adicional propuesto
-//
-//            Exercise(
-//                0,
-//                5,
-//                "Rotación de tronco",
-//                "Gira suavemente el tronco hacia ambos lados.",
-//                "Movilidad",
-//                90
-//            )
-//
-//        )
-//
-//        insertarWorkoutConEjercicios(
-//            workoutDao,
-//            exerciseDao,
-//            workout1,
-//            ejerciciosWorkout1
-//        )
-//
-//    }
-
-
     private suspend fun insertarWorkoutsPrueba(
         workoutDao: WorkoutDao,
-        exerciseDao: ExerciseDao
+        exerciseDao: ExerciseDao,
+        workoutExerciseDao: WorkoutExerciseDao
     ) {
 
         // ==========================================
@@ -329,7 +250,7 @@ class LogoActivity : AppCompatActivity() {
             Exercise(0, 5, "Rotación de tronco", "Gira suavemente el tronco hacia ambos lados.", "Movilidad", 90)
         )
 
-        insertarWorkoutConEjercicios(workoutDao, exerciseDao, workout1, ejerciciosWorkout1)
+        insertarWorkoutConEjercicios(workoutDao, exerciseDao, workoutExerciseDao, workout1, ejerciciosWorkout1)
 
         // ==========================================
         // NIVEL 0 - ESTIRAMIENTOS SUAVES
@@ -350,7 +271,7 @@ class LogoActivity : AppCompatActivity() {
             Exercise(0, 3, "Postura del niño", "Sentado sobre los talones, brazos al frente.", "Estiramientos", 90)
         )
 
-        insertarWorkoutConEjercicios(workoutDao, exerciseDao, workout2, ejerciciosWorkout2)
+        insertarWorkoutConEjercicios(workoutDao, exerciseDao, workoutExerciseDao, workout2, ejerciciosWorkout2)
 
         // ==========================================
         // NIVEL 0 - CAMINATA ACTIVA
@@ -370,7 +291,7 @@ class LogoActivity : AppCompatActivity() {
             Exercise(0, 2, "Marcha con brazos", "Marcha coordinando brazos arriba.", "Cardio", 90)
         )
 
-        insertarWorkoutConEjercicios(workoutDao, exerciseDao, workout3, ejerciciosWorkout3)
+        insertarWorkoutConEjercicios(workoutDao, exerciseDao, workoutExerciseDao, workout3, ejerciciosWorkout3)
 
         // ==========================================
         // NIVEL 1 - PILATES CORE
@@ -390,7 +311,7 @@ class LogoActivity : AppCompatActivity() {
             Exercise(0, 2, "Puente de glúteos", "Eleva la cadera manteniendo la espalda alineada.", "Core", 55)
         )
 
-        insertarWorkoutConEjercicios(workoutDao, exerciseDao, workout4, ejerciciosWorkout4)
+        insertarWorkoutConEjercicios(workoutDao, exerciseDao, workoutExerciseDao, workout4, ejerciciosWorkout4)
 
         // ==========================================
         // NIVEL 1 - CARDIO SUAVE
@@ -411,7 +332,7 @@ class LogoActivity : AppCompatActivity() {
             Exercise(0, 3, "Escaladores lentos", "Rodillas al pecho en posición de plancha.", "Cardio", 60)
         )
 
-        insertarWorkoutConEjercicios(workoutDao, exerciseDao, workout5, ejerciciosWorkout5)
+        insertarWorkoutConEjercicios(workoutDao, exerciseDao, workoutExerciseDao, workout5, ejerciciosWorkout5)
 
         // ==========================================
         // NIVEL 1 - YOGA FLOW
@@ -432,7 +353,7 @@ class LogoActivity : AppCompatActivity() {
             Exercise(0, 3, "Perro boca abajo", "Empuja el suelo con las manos.", "Yoga", 105)
         )
 
-        insertarWorkoutConEjercicios(workoutDao, exerciseDao, workout6, ejerciciosWorkout6)
+        insertarWorkoutConEjercicios(workoutDao, exerciseDao, workoutExerciseDao, workout6, ejerciciosWorkout6)
 
         // ==========================================
         // NIVEL 2 - FUERZA DE PIERNAS
@@ -453,7 +374,7 @@ class LogoActivity : AppCompatActivity() {
             Exercise(0, 3, "Elevación de talones", "De pie, sube y baja sobre las puntas.", "Fuerza", 60)
         )
 
-        insertarWorkoutConEjercicios(workoutDao, exerciseDao, workout7, ejerciciosWorkout7)
+        insertarWorkoutConEjercicios(workoutDao, exerciseDao, workoutExerciseDao, workout7, ejerciciosWorkout7)
 
         // ==========================================
         // NIVEL 2 - TREN SUPERIOR
@@ -474,7 +395,7 @@ class LogoActivity : AppCompatActivity() {
             Exercise(0, 3, "Fondos de tríceps", "Apoyado en una silla, baja y sube.", "Fuerza", 60)
         )
 
-        insertarWorkoutConEjercicios(workoutDao, exerciseDao, workout8, ejerciciosWorkout8)
+        insertarWorkoutConEjercicios(workoutDao, exerciseDao, workoutExerciseDao, workout8, ejerciciosWorkout8)
 
         // ==========================================
         // NIVEL 2 - CORE AVANZADO
@@ -495,7 +416,7 @@ class LogoActivity : AppCompatActivity() {
             Exercise(0, 3, "Superman", "Eleva brazos y piernas tumbado boca abajo.", "Core", 60)
         )
 
-        insertarWorkoutConEjercicios(workoutDao, exerciseDao, workout9, ejerciciosWorkout9)
+        insertarWorkoutConEjercicios(workoutDao, exerciseDao, workoutExerciseDao, workout9, ejerciciosWorkout9)
 
         // ==========================================
         // NIVEL 3 - HIIT EXPRESS
@@ -516,7 +437,7 @@ class LogoActivity : AppCompatActivity() {
             Exercise(0, 3, "Saltos de tijera", "Salta abriendo y cerrando piernas y brazos.", "HIIT", 60)
         )
 
-        insertarWorkoutConEjercicios(workoutDao, exerciseDao, workout10, ejerciciosWorkout10)
+        insertarWorkoutConEjercicios(workoutDao, exerciseDao, workoutExerciseDao, workout10, ejerciciosWorkout10)
 
         // ==========================================
         // NIVEL 3 - CARDIO INTENSO
@@ -537,7 +458,7 @@ class LogoActivity : AppCompatActivity() {
             Exercise(0, 3, "Rodillas altas", "Eleva las rodillas a la altura de la cadera.", "Cardio", 80)
         )
 
-        insertarWorkoutConEjercicios(workoutDao, exerciseDao, workout11, ejerciciosWorkout11)
+        insertarWorkoutConEjercicios(workoutDao, exerciseDao, workoutExerciseDao, workout11, ejerciciosWorkout11)
 
         // ==========================================
         // NIVEL 3 - FUERZA COMPLETA
@@ -559,6 +480,6 @@ class LogoActivity : AppCompatActivity() {
             Exercise(0, 4, "Plancha con toque de hombro", "Plancha alternando toques de hombro.", "Core", 90)
         )
 
-        insertarWorkoutConEjercicios(workoutDao, exerciseDao, workout12, ejerciciosWorkout12)
+        insertarWorkoutConEjercicios(workoutDao, exerciseDao, workoutExerciseDao, workout12, ejerciciosWorkout12)
     }
 }
