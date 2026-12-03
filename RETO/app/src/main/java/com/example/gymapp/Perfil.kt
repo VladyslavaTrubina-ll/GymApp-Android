@@ -2,11 +2,12 @@ package com.example.gymapp
 
 import android.app.DatePickerDialog
 import android.Manifest
-import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.os.Bundle
+import android.view.View
 import android.widget.Button
+import android.widget.ImageButton
 import android.widget.EditText
 import java.util.Locale
 import android.widget.ImageView
@@ -37,7 +38,11 @@ class Perfil : AppCompatActivity() {
     private val abrirCamara = registerForActivityResult(ActivityResultContracts.TakePicturePreview()) { foto ->
         if (foto != null) {
             findViewById<ImageView>(R.id.fotoPerfil).setImageBitmap(foto)
-            val archivo = File(filesDir, "perfil_$idUsuarioActivo.jpg")
+            val carpeta = File(filesDir, "fotos_usuarios").apply {
+                mkdirs()
+
+            }
+            val archivo = File(carpeta, "perfil_$idUsuarioActivo.jpg")
             FileOutputStream(archivo).use {
                 foto.compress(Bitmap.CompressFormat.JPEG, 90, it)
             }
@@ -73,15 +78,11 @@ class Perfil : AppCompatActivity() {
         val txtEmail = findViewById<EditText>(R.id.txtEmail)
         val txtFecNac = findViewById<EditText>(R.id.txtFecNac)
         val txtContrasena = findViewById<EditText>(R.id.txtContrasena)
+        val txtConfirmarContrasena = findViewById<EditText>(R.id.txtConfirmarContrasena)
 
-
-        // botón volver
-        val ventana = intent.getStringExtra("idVentana")
+        // botón volver , cierra perfil y regresa a la pantalla anterior sin necesidad de id
         findViewById<TextView>(R.id.backArrow).setOnClickListener {
-            if (ventana == "Main") {
-                startActivity(Intent(this, MainActivity::class.java))
-            }
-            //aqui irian las demas ventanas en principio en caso de que sigamos usando este procedimiento
+            finish()
         }
 
         //Hacemos foto con la cámara
@@ -89,7 +90,21 @@ class Perfil : AppCompatActivity() {
             pedirPermiso.launch(Manifest.permission.CAMERA)
         }
 
-        val idUser = getSharedPreferences("SesionApp", MODE_PRIVATE).getInt("idUser", -1)
+        // Ocultamos el icono de perfil en esta pantalla
+        val header = findViewById<View>(R.id.header)
+        header?.findViewById<ImageButton>(R.id.btnPerfilHeader)?.visibility = View.GONE
+
+        //
+        val idIntent = intent.getIntExtra("idUser", -1)
+        val idPrefs = getSharedPreferences("SesionApp", MODE_PRIVATE).getInt("idUser", -1)
+        val idUser: Int
+
+        if (idIntent != -1) {
+            idUser = idIntent
+        } else {
+            idUser = idPrefs
+        }
+
         idUsuarioActivo = idUser
         val userDao = AppDatabase.getDatabase(this).userDao()
 
@@ -105,6 +120,7 @@ class Perfil : AppCompatActivity() {
                     txtEmail.setText(u.email)
                     txtFecNac.setText(u.fechaNacimiento)
                     txtContrasena.setText(u.password)
+                    txtConfirmarContrasena.setText(u.password)
                     rutaFotoActual = u.fotoUser
                     if (rutaFotoActual.isNotEmpty() && File(rutaFotoActual).exists()) {
                         fotoPerfil.setImageBitmap(BitmapFactory.decodeFile(rutaFotoActual))
@@ -122,9 +138,28 @@ class Perfil : AppCompatActivity() {
 
         //GUARDAR CAMBIOSs
         findViewById<Button>(R.id.btnGuardarCambios).setOnClickListener {
-            if (idUser == -1) return@setOnClickListener
+            if (idUser == -1) {
+                return@setOnClickListener
+            }
 
             lifecycleScope.launch {
+                val otroUsuario = userDao.getUserByUsername(txtUsuario.text.toString().trim())
+                if (otroUsuario != null && otroUsuario.idUser != idUser) {
+                    txtUsuario.error = "El usuario ya existe"
+                    return@launch
+                }
+
+                val otroCorreo = userDao.getUserByEmail(txtEmail.text.toString().trim())
+                if (otroCorreo != null && otroCorreo.idUser != idUser) {
+                    txtEmail.error = "El correo ya existe"
+                    return@launch
+                }
+
+                if (txtContrasena.text.toString() != txtConfirmarContrasena.text.toString()) {
+                    txtConfirmarContrasena.error = "Las contraseñas no coinciden"
+                    return@launch
+                }
+
                 userDao.editUserPerfil(
                     idUser = idUser,
                     userName = txtUsuario.text.toString(),
@@ -132,10 +167,12 @@ class Perfil : AppCompatActivity() {
                     apellidos = txtApellidos.text.toString(),
                     fechaNacimiento = txtFecNac.text.toString(),
                     fotoUser = rutaFotoActual,
-                    password = txtContrasena.text.toString()
+                    password = txtContrasena.text.toString(),
+
                 )
                 tvNombreCompleto.text = "${txtNombre.text} ${txtApellidos.text}"
                 Toast.makeText(this@Perfil, "Guardado", Toast.LENGTH_SHORT).show()
+                finish()
             }
         }
 

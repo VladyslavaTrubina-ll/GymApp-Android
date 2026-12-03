@@ -116,6 +116,11 @@ interface UserDao {
     @Query("SELECT * FROM t_user WHERE idUser = :idUser")
     suspend fun getUserById(idUser: Int): User?
 
+    @Query("SELECT * FROM t_user WHERE userName = :userName LIMIT 1")
+    suspend fun getUserByUsername(userName: String): User?
+    @Query("INSERT INTO t_user(userName, nombre, apellidos, fechaNacimiento, tipoUsuario, fotoUser, password) VALUES (:userName, :nombre, :apellidos, :fechaNacimiento, :tipoUsuario, :fotoUser, :password)")
+    suspend fun editUser(userName: String, nombre: String, apellidos: String, fechaNacimiento: String, tipoUsuario: String, fotoUser: String, password: String)
+
     /*
      * TODO INTEGRACIÓN ROOM
      *
