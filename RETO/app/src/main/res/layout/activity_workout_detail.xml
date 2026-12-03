@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".WorkoutDetail">
+
+    <!-- 1. Cabecera superior (Header) con flecha de retroceso y botón de perfil -->
+    <include
+        android:id="@+id/header"
+        layout="@layout/header"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- 2. Subcabecera (Subheader) con el título de la pantalla -->
+    <include
+        android:id="@+id/subheader"
+        layout="@layout/subheader"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@id/header"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- 3. Título principal del Workout seleccionado -->
+    <TextView
+        android:id="@+id/tvWorkoutName"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginTop="12dp"
+        android:gravity="center"
+        android:text="Nombre de la rutina"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:textColor="@color/black"
+        app:layout_constraintTop_toBottomOf="@id/subheader"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- 4. Imagen ilustrativa del Workout cargada dinámicamente -->
+    <ImageView
+        android:id="@+id/imgWorkout"
+        android:layout_width="0dp"
+        android:layout_height="150dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginTop="12dp"
+        android:background="#EEEEEE"
+        android:scaleType="centerCrop"
+        android:contentDescription="@string/workouts"
+        app:layout_constraintTop_toBottomOf="@id/tvWorkoutName"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- 5. Botones de acción general (Marcar completo / Desmarcar workout) estilo MaterialButton -->
+    <LinearLayout
+        android:id="@+id/completionButtons"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginTop="12dp"
+        app:layout_constraintTop_toBottomOf="@id/imgWorkout">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnMarkAll"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_marginEnd="2dp"
+            android:layout_weight="1"
+            android:backgroundTint="@color/primary_blue"
+            android:textColor="@color/white"
+            android:maxLines="1"
+            android:paddingHorizontal="0dp"
+            android:text="MARCAR COMPLETO"
+            android:textAllCaps="false"
+            android:textSize="11sp"
+            app:cornerRadius="0dp"
+            app:elevation="0dp"
+            android:stateListAnimator="@null"
+            tools:ignore="VisualLintButtonSize" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnUnmarkAll"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="2dp"
+            android:layout_weight="1"
+            android:backgroundTint="@color/primary_blue"
+            android:textColor="@color/white"
+            android:maxLines="1"
+            android:paddingHorizontal="0dp"
+            android:text="DESMARCAR WORKOUT"
+            android:textAllCaps="false"
+            android:textSize="11sp"
+            app:cornerRadius="0dp"
+            app:elevation="0dp"
+            android:stateListAnimator="@null"
+            tools:ignore="VisualLintButtonSize" />
+    </LinearLayout>
+
+    <!-- 6. Título y campo de búsqueda de ejercicios -->
+    <TextView
+        android:id="@+id/tvExerciseSearchTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="12dp"
+        android:text="BUSCADOR DE EJERCICIOS"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:textColor="@color/black"
+        app:layout_constraintTop_toBottomOf="@id/completionButtons"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <EditText
+        android:id="@+id/etSearchExercise"
+        android:layout_width="0dp"
+        android:layout_height="48dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginTop="4dp"
+        android:hint="Escribe aquí para buscar por nombre..."
+        android:paddingHorizontal="10dp"
+        android:singleLine="true"
+        android:inputType="text"
+        android:background="@android:drawable/edit_text"
+        app:layout_constraintTop_toBottomOf="@id/tvExerciseSearchTitle"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- 7. RecyclerView que muestra la lista de ejercicios asociados al workout -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerViewExercises"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="8dp"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        app:layout_constraintTop_toBottomOf="@id/etSearchExercise"
+        app:layout_constraintBottom_toTopOf="@id/footer"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        tools:listitem="@layout/item_exercise" />
+
+    <!-- 8. Barra de navegación inferior (Footer) -->
+    <include
+        android:id="@+id/footer"
+        layout="@layout/footer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
