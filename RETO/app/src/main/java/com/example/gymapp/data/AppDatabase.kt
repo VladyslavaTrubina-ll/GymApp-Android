@@ -53,26 +53,6 @@ abstract class AppDatabase: RoomDatabase() {
 
     abstract fun progressDao(): ProgressDao
 
-    /*
-     * TODO INTEGRACIÓN ROOM
-     *
-     * Archivo externo: futura pantalla de detalle de workout.
-     * Clase / método: listener de completar o desmarcar workout.
-     * Ubicación aproximada: acción del usuario sobre el estado global del workout.
-     *
-     * Modificación necesaria:
-     * Obtener idUser de SharedPreferences "SesionApp", calcular el nuevo nivel solo si existe
-     * una regla funcional acordada e invocar este método desde lifecycleScope.launch. No hacer
-     * upserts individuales desde la Activity. Tras SUCCESS, recargar listado y porcentaje.
-     *
-     * Método de ROOM: AppDatabase.setWorkoutCompleted(...).
-     * Parámetros: idUser, idWorkout, estado deseado y nuevoNivel opcional.
-     * Resultado esperado: SUCCESS o un estado funcional que identifica el registro ausente.
-     * Gestión de errores: tratar USER_NOT_FOUND, WORKOUT_NOT_FOUND y NO_EXERCISES; relanzar
-     * CancellationException y comunicar por separado cualquier excepción técnica.
-     * Objetivo: actualizar workout, ejercicios y nivel de forma atómica.
-     * Requisito de la rúbrica: completar/desmarcar workout, nivel y transacciones.
-     */
     suspend fun setWorkoutCompleted(
         idUser: Int,
         idWorkout: Int,
@@ -122,26 +102,6 @@ abstract class AppDatabase: RoomDatabase() {
         ProgressUpdateResult.SUCCESS
     }
 
-    /*
-     * TODO INTEGRACIÓN ROOM
-     *
-     * Archivo externo: futura pantalla de ejercicios.
-     * Clase / método: listener de completar o desmarcar un ejercicio.
-     * Ubicación aproximada: acción sobre el ejercicio seleccionado.
-     *
-     * Modificación necesaria:
-     * Obtener idUser de "SesionApp", idWorkout de la pantalla e idExercise del elemento.
-     * Invocar este método desde lifecycleScope.launch. Al completar se marcarán también los
-     * anteriores del mismo workout; al desmarcar, los posteriores. Tras SUCCESS, recargar datos.
-     *
-     * Método de ROOM: AppDatabase.setExerciseCompleted(...).
-     * Parámetros: idUser, idWorkout, idExercise, estado deseado y nuevoNivel opcional.
-     * Resultado esperado: SUCCESS o un estado funcional de usuario, ejercicio o workout ausente.
-     * Gestión de errores: comprobar el enum; relanzar CancellationException y no presentar una
-     * excepción técnica como actualización correcta.
-     * Objetivo: mantener ejercicios, workout y nivel coherentes dentro de una transacción.
-     * Requisito de la rúbrica: completar/desmarcar ejercicio, anteriores/posteriores y nivel.
-     */
     suspend fun setExerciseCompleted(
         idUser: Int,
         idWorkout: Int,
@@ -206,22 +166,6 @@ abstract class AppDatabase: RoomDatabase() {
         ProgressUpdateResult.SUCCESS
     }
 
-    /*
-     * TODO INTEGRACIÓN ROOM
-     *
-     * Archivo externo: LogoActivity.kt y futura pantalla CRUD de ejercicios.
-     * Clase / método: población inicial y acción de crear un ejercicio dentro de un workout.
-     * Ubicación aproximada: donde actualmente se asigna ejercicio.idWorkout y se inserta.
-     * Modificación necesaria: sustituir esas operaciones por una llamada a este método usando
-     * ejercicio.ordenInicial. El ID temporal idWorkout de Exercise está ignorado por Room.
-     * Método de ROOM: AppDatabase.insertExerciseInWorkout(exercise, idWorkout, orden).
-     * Parámetros: definición validada, workout existente y orden libre dentro del workout.
-     * Resultado esperado: ID del ejercicio insertado o null si el workout no existe.
-     * Gestión de errores: conflictos de orden o restricciones se propagan y revierten ambas
-     * inserciones; relanzar CancellationException desde la clase externa.
-     * Objetivo: crear definición y asociación de forma atómica.
-     * Requisito de la rúbrica: población, relación muchos-a-muchos, transacciones y errores.
-     */
     suspend fun insertExerciseInWorkout(
         exercise: Exercise,
         idWorkout: Int,
@@ -242,22 +186,6 @@ abstract class AppDatabase: RoomDatabase() {
         idExercise
     }
 
-    /*
-     * TODO INTEGRACIÓN ROOM
-     *
-     * Archivo externo: futura pantalla CRUD de workouts o ejercicios.
-     * Clase / método: acción de añadir a un workout un ejercicio ya existente.
-     * Ubicación aproximada: confirmación del selector de ejercicios existentes.
-     * Modificación necesaria: invocar este método en lifecycleScope.launch y comprobar el
-     * Boolean. No volver a insertar la definición Exercise.
-     * Método de ROOM: AppDatabase.attachExerciseToWorkout(idWorkout, idExercise, orden).
-     * Parámetros: IDs existentes y orden libre dentro del workout.
-     * Resultado esperado: true si se creó la asociación; false si falta workout o ejercicio.
-     * Gestión de errores: asociación repetida u orden ocupado producen una excepción de
-     * restricción; relanzar CancellationException y no comunicar éxito.
-     * Objetivo: compartir ejercicios entre workouts sin duplicarlos.
-     * Requisito de la rúbrica: CRUD, relaciones, integridad y gestión de errores.
-     */
     suspend fun attachExerciseToWorkout(
         idWorkout: Int,
         idExercise: Int,
@@ -280,22 +208,6 @@ abstract class AppDatabase: RoomDatabase() {
         true
     }
 
-    /*
-     * TODO INTEGRACIÓN ROOM
-     *
-     * Archivo externo: futura pantalla CRUD de workouts o ejercicios.
-     * Clase / método: acción de retirar un ejercicio de un workout.
-     * Ubicación aproximada: confirmación de eliminación dentro del workout.
-     * Modificación necesaria: usar este método en lugar de ExerciseDao.deleteExercise cuando se
-     * quiera conservar la definición compartida.
-     * Método de ROOM: AppDatabase.detachExerciseFromWorkout(idWorkout, idExercise).
-     * Parámetros: IDs de la asociación que se desea retirar.
-     * Resultado esperado: true si se eliminó; false si la asociación no existía.
-     * Gestión de errores: las excepciones técnicas se propagan; el progreso contextual se elimina
-     * por cascada y la definición Exercise permanece.
-     * Objetivo: retirar pertenencia sin afectar a otros workouts.
-     * Requisito de la rúbrica: CRUD, relaciones e integridad referencial.
-     */
     suspend fun detachExerciseFromWorkout(
         idWorkout: Int,
         idExercise: Int
@@ -460,28 +372,6 @@ abstract class AppDatabase: RoomDatabase() {
             }
         }
 
-        /*
-         * TODO INTEGRACIÓN ROOM
-         *
-         * Archivos externos: LogoActivity.kt y Workouts.kt.
-         * Clase / método: LogoActivity.cargarDatosPrueba() y Workouts.onCreate().
-         * Ubicación aproximada: bloques que insertan usuarios, workouts y ejercicios de prueba.
-         *
-         * Modificación necesaria:
-         * Mantener una única población inicial. Eliminar la copia de Workouts.kt y hacer que la
-         * función suspend de LogoActivity ejecute directamente la transacción, sin lanzar otro
-         * lifecycleScope interno. Al insertar ejercicios, sustituir la asignación temporal de
-         * idWorkout por insertExerciseInWorkout(ejercicio, idWorkout, ejercicio.ordenInicial).
-         * No iniciar dos poblaciones concurrentes.
-         *
-         * Métodos de ROOM: getDatabase(context), withTransaction e insertExerciseInWorkout.
-         * Parámetros: applicationContext, ejercicio, idWorkout real y ordenInicial.
-         * Resultado esperado: datos insertados una sola vez antes de ser consultados.
-         * Gestión de errores: relanzar CancellationException; registrar o comunicar las demás
-         * excepciones sin continuar como si la población hubiera finalizado correctamente.
-         * Objetivo: inicialización determinista, sin duplicados ni carreras.
-         * Requisito de la rúbrica: población inicial, corrutinas, transacciones y errores.
-         */
         fun getDatabase(context: Context): AppDatabase {
 
             synchronized(this) {

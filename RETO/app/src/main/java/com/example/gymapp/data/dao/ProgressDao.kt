@@ -33,27 +33,6 @@ data class WorkoutProgressSummary(
 @Dao
 interface ProgressDao {
 
-    /*
-     * TODO INTEGRACIÓN ROOM
-     *
-     * Archivo externo: clases que implementen completar o desmarcar workouts y ejercicios.
-     * Clase / método: listeners de completar/desmarcar de las futuras pantallas de detalle.
-     * Ubicación aproximada: acciones del usuario sobre el progreso.
-     *
-     * Modificación necesaria:
-     * No encadenar varios upsert directamente desde una Activity. Invocar los futuros métodos
-     * transaccionales de AppDatabase, que utilizarán estas operaciones primitivas junto con los
-     * recuentos y rangos de ejercicios de este DAO.
-     *
-     * Métodos de ROOM: upsertWorkoutProgress(progress) y upsertExerciseProgress(progress).
-     * Parámetros: progreso de workout con idUser + idWorkout o progreso de ejercicio con
-     * idUser + idWorkout + idExercise perteneciente a una asociación existente.
-     * Resultado esperado: inserción si no existe la clave compuesta o actualización si existe.
-     * Gestión de errores: una FK inválida produce una excepción; relanzar CancellationException
-     * y no convertir un fallo transaccional en un resultado correcto.
-     * Objetivo: evitar estados parciales al actualizar varias filas relacionadas.
-     * Requisito de la rúbrica: progreso, operaciones dependientes, transacciones y errores.
-     */
     @Upsert
     suspend fun upsertWorkoutProgress(progress: UserWorkoutProgress)
 
@@ -85,26 +64,6 @@ interface ProgressDao {
         idExercise: Int
     ): UserExerciseProgress?
 
-    /*
-     * TODO INTEGRACIÓN ROOM
-     *
-     * Archivo externo: futura pantalla de detalle de workout y ejercicios.
-     * Clase / método: onCreate() y recarga posterior a completar o desmarcar.
-     * Ubicación aproximada: carga del listado de ejercicios.
-     *
-     * Modificación necesaria:
-     * Obtener idUser de SharedPreferences "SesionApp" e idWorkout de la navegación. Invocar
-     * este método mediante lifecycleScope.launch y mostrar los elementos en el orden devuelto.
-     * Las acciones de progreso deben usar los futuros métodos transaccionales de AppDatabase.
-     *
-     * Método de ROOM: getExercisesWithProgress(idUser, idWorkout).
-     * Parámetros: usuario autenticado y workout seleccionado.
-     * Resultado esperado: lista ordenada con descripción, tipo, tiempo y estado; puede estar vacía.
-     * Gestión de errores: lista vacía significa ausencia funcional de ejercicios; relanzar
-     * CancellationException y comunicar por separado las excepciones técnicas.
-     * Objetivo: mostrar los ejercicios y el progreso individual del usuario.
-     * Requisito de la rúbrica: ejercicios, estado, listas vacías, orden y corrutinas.
-     */
     @Query(
         """
         SELECT e.idExercise,
@@ -131,26 +90,6 @@ interface ProgressDao {
         idWorkout: Int
     ): List<ExerciseProgressItem>
 
-    /*
-     * TODO INTEGRACIÓN ROOM
-     *
-     * Archivo externo: Workouts.kt
-     * Clase / método: Workouts.onCreate(), carga y filtros del RecyclerView.
-     * Ubicación aproximada: corrutina de consulta y listeners "Todos" / "Completados".
-     *
-     * Modificación necesaria:
-     * Leer idUser de "SesionApp". Usar getWorkoutsProgress(idUser) para el listado completo y
-     * getCompletedWorkoutsProgress(idUser) para el filtro de completados. Mostrar porcentaje,
-     * recuentos, nivel y vídeo. Eliminar de la Activity la población duplicada de datos.
-     *
-     * Métodos de ROOM: getWorkoutsProgress(idUser), getCompletedWorkoutsProgress(idUser).
-     * Parámetros: identificador del usuario autenticado.
-     * Resultado esperado: lista ordenada con total, completados, porcentaje y estado; puede vaciarse.
-     * Gestión de errores: tratar lista vacía como estado funcional, sesión ausente por separado y
-     * excepciones de Room como errores técnicos; relanzar CancellationException.
-     * Objetivo: mostrar y filtrar el progreso real e independiente de cada usuario.
-     * Requisito de la rúbrica: workouts, completados, porcentaje, nivel, vídeo y listas vacías.
-     */
     @Query(
         """
         SELECT w.idWorkout,
