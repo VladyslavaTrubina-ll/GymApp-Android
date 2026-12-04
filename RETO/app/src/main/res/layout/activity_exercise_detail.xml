@@ -6,6 +6,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/fondo_pantalla"
     tools:context=".ExerciseDetail">
 
     <include
@@ -47,7 +48,7 @@
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:text="Nombre del ejercicio"
-                android:textColor="@color/black"
+                android:textColor="@color/texto_principal"
                 android:textSize="24sp"
                 android:textStyle="bold"
                 tools:text="Rotación de hombros" />
@@ -57,7 +58,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp"
                 android:text="DESCRIPCIÓN"
-                android:textColor="@color/black"
+                android:textColor="@color/texto_principal"
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
@@ -67,7 +68,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:text="Descripción del ejercicio"
-                android:textColor="@color/black"
+                android:textColor="@color/texto_secundario"
                 android:textSize="16sp"
                 tools:text="Realiza movimientos circulares suaves con los hombros." />
 
@@ -76,7 +77,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp"
                 android:text="TIPO DE EJERCICIO"
-                android:textColor="@color/black"
+                android:textColor="@color/texto_principal"
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
@@ -86,7 +87,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:text="Tipo"
-                android:textColor="@color/black"
+                android:textColor="@color/texto_secundario"
                 android:textSize="16sp"
                 tools:text="Movilidad" />
 
@@ -95,7 +96,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp"
                 android:text="TIEMPO ESTIMADO"
-                android:textColor="@color/black"
+                android:textColor="@color/texto_principal"
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
@@ -105,7 +106,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:text="0 segundos"
-                android:textColor="@color/black"
+                android:textColor="@color/texto_secundario"
                 android:textSize="16sp"
                 tools:text="90 segundos" />
 
@@ -116,7 +117,7 @@
                 android:layout_marginTop="32dp"
                 android:gravity="center"
                 android:text="Estado: Pendiente"
-                android:textColor="@color/black"
+                android:textColor="@color/texto_principal"
                 android:textSize="18sp"
                 android:textStyle="bold" />
 
