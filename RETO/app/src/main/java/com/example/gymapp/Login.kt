@@ -58,6 +58,10 @@ class Login : AppCompatActivity() {
                 val usuario = userDAO.getUserByEmail(correo)
 
                 if (usuario != null && usuario.password == pass) {
+                    getSharedPreferences("SesionApp", MODE_PRIVATE).edit {
+                        putInt("idUser", usuario.idUser)
+                    }
+
                     if (cbRecuerdame.isChecked) {
                         prefs.edit {
                             putString("correo recordado", correo)
