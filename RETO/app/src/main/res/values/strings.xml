@@ -4,6 +4,7 @@
     <string name="backArrow" tools:ignore="MissingTranslation"><![CDATA[<]]></string>
     <string name="nombre_pantalla" tools:ignore="MissingTranslation">Nombre_Pantalla</string>
     <string name="workouts" >WORKOUTS</string>
+    <string name="ejercicios">EJERCICIOS</string>
     <string name="userlevel" >Level: 0 </string>
     <string name="WorkoutFiler_All" >Todos</string>
     <string name="WorkoutFiler_Completed">Completados</string>
