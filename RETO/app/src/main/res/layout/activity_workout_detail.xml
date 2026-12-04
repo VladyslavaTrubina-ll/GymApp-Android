@@ -155,6 +155,24 @@
         app:layout_constraintEnd_toEndOf="parent"
         tools:listitem="@layout/item_exercise" />
 
+    <!-- Botón flotante para crear ejercicio (visible solo para Entrenador) -->
+    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+        android:id="@+id/btnCrearEjercicio"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="16dp"
+        android:text="Crear ejercicio"
+        android:textColor="@color/white"
+        android:textAllCaps="false"
+        android:visibility="gone"
+        app:backgroundTint="@color/primary_blue"
+        app:icon="@drawable/ic_add"
+        app:iconTint="@color/white"
+        app:layout_constraintBottom_toTopOf="@+id/footer"
+        app:layout_constraintEnd_toEndOf="parent"
+        tools:visibility="visible" />
+
     <!-- 8. Barra de navegación inferior (Footer) -->
     <include
         android:id="@+id/footer"
