@@ -8,6 +8,8 @@ import android.view.View
 import android.widget.Button
 import android.widget.EditText
 import android.widget.ImageView
+import android.app.AlertDialog
+import android.widget.Toast
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -18,18 +20,19 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.gymapp.data.AppDatabase
 import kotlinx.coroutines.launch
 import com.example.gymapp.data.entity.Exercise
+import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
 
 /**
- * Actividad que muestra el detalle de un entrenamiento (Workout) seleccionado,
- * incluyendo su imagen representativa, la lista de ejercicios asociados,
- * opciones de búsqueda en tiempo real y botones para marcar o desmarcar todos los ejercicios.
+- Actividad que muestra el detalle de un entrenamiento (Workout) seleccionado,
+- incluyendo su imagen representativa, la lista de ejercicios asociados,
+- opciones de búsqueda en tiempo real y botones para marcar o desmarcar todos los ejercicios.
  */
 class WorkoutDetail : AppCompatActivity() {
 
     private var idUser: Int = -1
     private var idWorkout: Int = -1
     private lateinit var exerciseAdapter: ExerciseAdapter
-
+    private var tipoUsuario = ""
     private lateinit var database: AppDatabase
     private lateinit var recyclerView: RecyclerView
 
@@ -40,6 +43,10 @@ class WorkoutDetail : AppCompatActivity() {
 
         recyclerView = findViewById(R.id.recyclerViewExercises)
         recyclerView.layoutManager = LinearLayoutManager(this)
+        val btnCrearEjercicio = findViewById<ExtendedFloatingActionButton>(R.id.btnCrearEjercicio)
+        btnCrearEjercicio.visibility = View.GONE
+
+
 
         // Configuración de inserciones Edge-to-Edge para barras del sistema
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
@@ -80,6 +87,15 @@ class WorkoutDetail : AppCompatActivity() {
 
         val prefs = getSharedPreferences("SesionApp", MODE_PRIVATE)
         val userlevel = prefs.getString("userLevel", "") ?: ""
+
+        tipoUsuario = intent.getStringExtra("tipoUsuario") ?: prefs.getString("tipoUsuario", "") ?: ""
+
+        if (tipoUsuario.equals("Entrenador", ignoreCase = true)) {
+            btnCrearEjercicio.visibility = View.VISIBLE
+            btnCrearEjercicio.setOnClickListener {
+                crearEjercicio()
+            }
+        }
 
         if (userlevel.isNotEmpty()) {
             levelTextView.text = userlevel
@@ -155,7 +171,7 @@ class WorkoutDetail : AppCompatActivity() {
     }
 
     /**
-     * Resuelve el ID del recurso drawable (imagen PNG) según el campo fotoUrl del workout o su nombre.
+    - Resuelve el ID del recurso drawable (imagen PNG) según el campo fotoUrl del workout o su nombre.
      */
     private fun getWorkoutImageResId(fotoUrl: String, workoutName: String): Int {
         val cleanFotoUrl = fotoUrl.lowercase().replace(Regex("^[0-9]+_"), "")
@@ -215,14 +231,36 @@ class WorkoutDetail : AppCompatActivity() {
             .map { it.idExercise }
             .toSet()
 
-        exerciseAdapter = ExerciseAdapter(exercises, { exercise ->
-            val intent = Intent(this@WorkoutDetail, ExerciseDetail::class.java).apply {
-                putExtra("idUser", idUser)
-                putExtra("idWorkout", idWorkout)
-                putExtra("idExercise", exercise.idExercise)
+        exerciseAdapter = ExerciseAdapter(
+            exercises = exercises,
+            onItemClick = { exercise ->
+                val intent = Intent(this@WorkoutDetail, ExerciseDetail::class.java).apply {
+                    putExtra("idUser", idUser)
+                    putExtra("idWorkout", idWorkout)
+                    putExtra("idExercise", exercise.idExercise)
+                }
+                startActivity(intent)
+            },
+            completedIds = completedIds,
+            tipoUsuario = tipoUsuario,
+            onEditClick = { exercise ->
+                mostrarDialogoEditarEjercicio(exercise)
+            },
+            onDeleteClick = { exercise ->
+                AlertDialog.Builder(this@WorkoutDetail)
+                    .setTitle("Eliminar ejercicio")
+                    .setMessage("¿Estás seguro de que quieres eliminar \"${exercise.nombre}\"?")
+                    .setPositiveButton("Eliminar") { _, _ ->
+                        lifecycleScope.launch {
+                            database.exerciseDao().deleteExercise(exercise)
+                            Toast.makeText(this@WorkoutDetail, "Ejercicio borrado", Toast.LENGTH_SHORT).show()
+                            cargarEjercicios()
+                        }
+                    }
+                    .setNegativeButton("Cancelar", null)
+                    .show()
             }
-            startActivity(intent)
-        }, completedIds)
+        )
 
         recyclerView.adapter = exerciseAdapter
     }
@@ -236,5 +274,93 @@ class WorkoutDetail : AppCompatActivity() {
             }
         }
     }
-}
 
+    private fun crearEjercicio() {
+        val vistaDialog = layoutInflater.inflate(R.layout.dialog_ejercicios, null)
+        val txtNombre = vistaDialog.findViewById<EditText>(R.id.txtNombreEjercicio)
+        val txtDescripcion = vistaDialog.findViewById<EditText>(R.id.txtDescripcion)
+        val txtTipo = vistaDialog.findViewById<EditText>(R.id.txtTipo)
+        val intTiempo = vistaDialog.findViewById<EditText>(R.id.intTiempoEstimado)
+
+        AlertDialog.Builder(this)
+            .setTitle("Nuevo ejercicio")
+            .setView(vistaDialog)
+            .setPositiveButton("Guardar") { _, _ ->
+                val nombre = txtNombre.text.toString().trim()
+                if (nombre.isEmpty()) {
+                    Toast.makeText(this, "El nombre es obligatorio", Toast.LENGTH_SHORT).show()
+                    return@setPositiveButton
+                }
+
+                val nuevoEjercicio = Exercise(
+                    idExercise = 0,
+                    nombre = nombre,
+                    descripcion = txtDescripcion.text.toString().trim(),
+                    tipo = txtTipo.text.toString().trim(),
+                    tiempoEstimado = intTiempo.text.toString().toIntOrNull() ?: 0
+                )
+
+                lifecycleScope.launch {
+                    val idExerciseInsertado = database.exerciseDao().insertExercise(nuevoEjercicio).toInt()
+                    if (idExerciseInsertado > 0) {
+                        val relacionesActuales = database.workoutExerciseDao().getRelationsByWorkout(idWorkout)
+                        val siguienteOrden = (relacionesActuales.maxOfOrNull { it.orden } ?: 0) + 1
+
+                        database.workoutExerciseDao().insertWorkoutExercise(
+                            com.example.gymapp.data.entity.WorkoutExercise(
+                                idWorkout = idWorkout,
+                                idExercise = idExerciseInsertado,
+                                orden = siguienteOrden
+                            )
+                        )
+                        Toast.makeText(this@WorkoutDetail, "Ejercicio creado", Toast.LENGTH_SHORT).show()
+                        cargarEjercicios()
+                    }
+                }
+            }
+            .setNegativeButton("Cancelar", null)
+            .show()
+    }
+
+    private fun mostrarDialogoEditarEjercicio(exercise: Exercise) {
+        val vistaDialog = layoutInflater.inflate(R.layout.dialog_ejercicios, null)
+        val txtNombre = vistaDialog.findViewById<EditText>(R.id.txtNombreEjercicio)
+        val txtDescripcion = vistaDialog.findViewById<EditText>(R.id.txtDescripcion)
+        val txtTipo = vistaDialog.findViewById<EditText>(R.id.txtTipo)
+        val intTiempo = vistaDialog.findViewById<EditText>(R.id.intTiempoEstimado)
+
+        txtNombre.setText(exercise.nombre)
+        txtDescripcion.setText(exercise.descripcion)
+        txtTipo.setText(exercise.tipo)
+        intTiempo.setText(exercise.tiempoEstimado.toString())
+
+        AlertDialog.Builder(this)
+            .setTitle("Editar ejercicio")
+            .setView(vistaDialog)
+            .setPositiveButton("Guardar") { _, _ ->
+                val nombre = txtNombre.text.toString().trim()
+                if (nombre.isEmpty()) {
+                    Toast.makeText(this, "El nombre es obligatorio", Toast.LENGTH_SHORT).show()
+                    return@setPositiveButton
+                }
+
+                val ejercicioActualizado = exercise.copy(
+                    nombre = nombre,
+                    descripcion = txtDescripcion.text.toString().trim(),
+                    tipo = txtTipo.text.toString().trim(),
+                    tiempoEstimado = intTiempo.text.toString().toIntOrNull() ?: 0
+                )
+
+                lifecycleScope.launch {
+                    val filas = database.exerciseDao().updateExercise(ejercicioActualizado)
+                    if (filas > 0) {
+                        Toast.makeText(this@WorkoutDetail, "Ejercicio actualizado", Toast.LENGTH_SHORT).show()
+                        cargarEjercicios()
+                    }
+                }
+            }
+            .setNegativeButton("Cancelar", null)
+            .show()
+    }
+
+}
