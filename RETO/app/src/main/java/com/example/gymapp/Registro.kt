@@ -254,7 +254,7 @@ class Registro : AppCompatActivity() {
                     apellidos = apellidos,
                     fechaNacimiento = fechaNacimiento,
                     tipoUsuario = tipoUsuario,
-                    nivel = "NoAsignado",
+                    nivel = "Nivel 0",
                     fotoUser = fotoPerfilPath
                 )
 
