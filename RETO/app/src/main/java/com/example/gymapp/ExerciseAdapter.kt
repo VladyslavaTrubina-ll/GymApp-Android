@@ -1,3 +1,4 @@
+
 package com.example.gymapp
 
 import android.view.LayoutInflater
@@ -8,11 +9,13 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.gymapp.data.entity.Exercise
 
 class ExerciseAdapter(
-    private val exerciseList: List<Exercise>
+    private val exercises: List<Exercise>,
+    private val onExerciseClick: (Exercise) -> Unit,
+    completedIds: Set<Int> = emptySet()
 ) : RecyclerView.Adapter<ExerciseAdapter.ExerciseViewHolder>() {
 
-    private var filteredList = exerciseList.toList()
-    private val completedExercises = mutableSetOf<Int>()
+    private var filteredList = exercises.toList()
+    private val completedExercises = completedIds.toMutableSet()
 
     class ExerciseViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val name: TextView = itemView.findViewById(R.id.tvExerciseName)
@@ -28,19 +31,16 @@ class ExerciseAdapter(
 
     override fun onBindViewHolder(holder: ExerciseViewHolder, position: Int) {
         val exercise = filteredList[position]
+
         holder.name.text = exercise.nombre
         holder.reps.text = exercise.descripcion
 
         val isCompleted = completedExercises.contains(exercise.idExercise)
         holder.status.text = if (isCompleted) "Completado" else "Pendiente"
 
+        // Open ExerciseDetail when the card is clicked
         holder.itemView.setOnClickListener {
-            if (completedExercises.contains(exercise.idExercise)) {
-                completedExercises.remove(exercise.idExercise)
-            } else {
-                completedExercises.add(exercise.idExercise)
-            }
-            notifyItemChanged(holder.bindingAdapterPosition)
+            onExerciseClick(exercise)
         }
     }
 
@@ -48,15 +48,17 @@ class ExerciseAdapter(
 
     fun filter(query: String) {
         filteredList = if (query.isBlank()) {
-            exerciseList.toList()
+            exercises.toList()
         } else {
-            exerciseList.filter { it.nombre.contains(query, ignoreCase = true) }
+            exercises.filter {
+                it.nombre.contains(query, ignoreCase = true)
+            }
         }
         notifyDataSetChanged()
     }
 
     fun markAllCompleted() {
-        completedExercises.addAll(exerciseList.map { it.idExercise })
+        completedExercises.addAll(exercises.map { it.idExercise })
         notifyDataSetChanged()
     }
 

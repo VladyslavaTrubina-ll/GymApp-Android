@@ -6,5 +6,6 @@ data class Workout(
     val exercises: String = "",
     val level: String,
     val iconResId: Int = R.mipmap.ic_launcher,
-    val videoUrl: String = ""
+    val videoUrl: String = "",
+    val completed: Boolean = false
 )

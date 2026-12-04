@@ -32,6 +32,7 @@
     <string name="backArrow"><![CDATA[<]]></string>
     <string name="nombre_pantalla">Screen Name</string>
     <string name="workouts">WORKOUTS</string>
+    <string name="ejercicios">EXERCISES</string>
     <string name="userlevel">Level: 0</string>
 
     <!-- Workouts -->

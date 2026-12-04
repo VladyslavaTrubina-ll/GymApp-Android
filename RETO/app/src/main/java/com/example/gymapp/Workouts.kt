@@ -26,6 +26,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import androidx.core.net.toUri
 import androidx.core.content.edit
+import com.example.gymapp.Workout
 
 class Workouts : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -42,14 +43,19 @@ class Workouts : AppCompatActivity() {
         val idIntent = intent.getIntExtra("idUser", -1)
         val idPrefs = getSharedPreferences("SesionApp", MODE_PRIVATE).getInt("idUser", -1)
         val idUser = if (idIntent != -1) idIntent else idPrefs
-        var tipoUsuario = ""
+        var tipoUsuario: String=""
         //conexion a ROOM
         val baseDeDatos = AppDatabase.getDatabase(this)
         val workoutDAO = baseDeDatos.workoutDao()
         val userDao = baseDeDatos.userDao()
+        val progressDAO = baseDeDatos.progressDao()
 
         val btnCrearWorkout = findViewById<ExtendedFloatingActionButton>(R.id.btnCrearWorkout)
         btnCrearWorkout.visibility = View.GONE
+
+        btnCrearWorkout.setOnClickListener {
+            crearWorkout()
+        }
 
         // Mostramos la flecha de volver y configuramos su acción para regresar al Login
         val header = findViewById<View>(R.id.header)
@@ -85,40 +91,46 @@ class Workouts : AppCompatActivity() {
         fun cargarWorkouts(nivel: String? = null) {
             lifecycleScope.launch(Dispatchers.IO) {
 
-                //Se obtiene el tipo de usuario ("Entrenador" o "usuario") y nivel del usuario logeado si aún están vacíos
-                if (tipoUsuario.isEmpty() || userlevel.isEmpty()) {
-                    val user = userDao.getUserById(idUser)
-                    if (tipoUsuario.isEmpty()) {
-                        tipoUsuario = user?.tipoUsuario ?: ""
-                    }
-                    if (userlevel.isEmpty()) {
-                        userlevel = user?.nivel ?: ""
-                        prefs.edit { putString("userLevel", userlevel) }
-                    }
-                    withContext(Dispatchers.Main) {
-                        levelTextView.text = userlevel
-                        if (tipoUsuario.equals("Entrenador", ignoreCase = true)) {
-                            btnCrearWorkout.visibility = View.VISIBLE
+                //Se obtiene el tipo de usuario
+                val user = userDao.getUserById(idUser)
 
-                        } else {
-                            btnCrearWorkout.visibility = View.GONE
-                        }
+                tipoUsuario = user?.tipoUsuario ?: ""
+                userlevel = user?.nivel ?: ""
+
+// Save current values in SharedPreferences
+                prefs.edit {
+                    putString("userLevel", userlevel)
+                    putString("tipoUsuario", tipoUsuario)
+                }
+
+                withContext(Dispatchers.Main) {
+                    levelTextView.text = userlevel
+
+                    if (tipoUsuario.equals("Entrenador", ignoreCase = true)) {
+                        btnCrearWorkout.visibility = View.VISIBLE
+                    } else {
+                        btnCrearWorkout.visibility = View.GONE
                     }
                 }
 
-                val dbWorkouts = if (nivel.isNullOrEmpty()) {
-                    workoutDAO.getWorkoutsWithExerciseCount()
+                val dbWorkouts = progressDAO.getWorkoutsProgress(idUser)
+
+                val filteredWorkouts = if (nivel.isNullOrEmpty()) {
+                    dbWorkouts
                 } else {
-                    workoutDAO.getWorkoutsByNivelWithExerciseCount(nivel)
+                    dbWorkouts.filter {
+                        it.nivel.equals(nivel, ignoreCase = true)
+                    }
                 }
 
-                val workoutList = dbWorkouts.map { item ->
+                val workoutList = filteredWorkouts.map { item ->
                     Workout(
                         idWorkout = item.idWorkout,
                         title = item.nombre,
-                        exercises = "${item.exerciseCount} Ejercicios",
+                        exercises = "${item.ejerciciosCompletados}/${item.totalEjercicios} Ejercicios",
                         level = item.nivel,
-                        videoUrl = item.videoUrl
+                        videoUrl = item.videoUrl,
+                        completed = item.completado
                     )
                 }
 
@@ -163,7 +175,8 @@ class Workouts : AppCompatActivity() {
                                         }
                                     }
                                 }
-                            }
+                                .setNegativeButton("Cancelar", null)
+                                .show()
                         },
                         onItemClick = { workout ->
                             val intent = Intent(this@Workouts, WorkoutDetail::class.java).apply {
@@ -173,7 +186,6 @@ class Workouts : AppCompatActivity() {
                                 putExtra("tipoUsuario", tipoUsuario)
                             }
                             startActivity(intent)
-                                }.setNegativeButton("Cancelar", null).show()
                         }
                     )
                     recyclerView.adapter = adapter
@@ -182,7 +194,97 @@ class Workouts : AppCompatActivity() {
         }
 
 
+        fun cargarWorkoutsCompletados() {
+            lifecycleScope.launch(Dispatchers.IO) {
 
+                val completedWorkouts = progressDAO.getCompletedWorkoutsProgress(idUser)
+
+                val workoutList = completedWorkouts.map { item ->
+                    Workout(
+                        idWorkout = item.idWorkout,
+                        title = item.nombre,
+                        exercises = "${item.ejerciciosCompletados}/${item.totalEjercicios} Ejercicios",
+                        level = item.nivel,
+                        videoUrl = item.videoUrl,
+                        completed = true
+                    )
+                }
+
+                withContext(Dispatchers.Main) {
+                    tvResults.text =
+                        "${workoutList.size} ${getString(R.string.numResults_txt)}"
+
+                    val adapter = WorkoutAdapter(
+                        workoutList = workoutList,
+                        tipoUsuario = tipoUsuario,
+                        onButtonClick = { workout ->
+                            if (workout.videoUrl.isNotEmpty()) {
+                                try {
+                                    val intent = Intent(
+                                        Intent.ACTION_VIEW,
+                                        workout.videoUrl.toUri()
+                                    )
+                                    startActivity(intent)
+                                } catch (_: Exception) {
+                                    Toast.makeText(
+                                        this@Workouts,
+                                        "No se puede abrir el enlace",
+                                        Toast.LENGTH_SHORT
+                                    ).show()
+                                }
+                            } else {
+                                Toast.makeText(
+                                    this@Workouts,
+                                    "No hay video disponible para ${workout.title}",
+                                    Toast.LENGTH_SHORT
+                                ).show()
+                            }
+                        },
+                        onEditClick = { workout ->
+                            mostrarDialogoEditar(workout.idWorkout)
+                        },
+                        onDeleteClick = { workout ->
+                            AlertDialog.Builder(this@Workouts)
+                                .setTitle("Eliminar workout")
+                                .setMessage("¿Estás seguro de que quieres eliminar \"${workout.title}\"?")
+                                .setPositiveButton("Eliminar") { _, _ ->
+                                    lifecycleScope.launch(Dispatchers.IO) {
+                                        val entityToDelete = workoutDAO.getAllWorkouts()
+                                            .find { it.idWorkout == workout.idWorkout }
+                                        if (entityToDelete != null) {
+                                            workoutDAO.deleteWorkout(entityToDelete)
+                                            withContext(Dispatchers.Main) {
+                                                Toast.makeText(
+                                                    this@Workouts,
+                                                    "Workout borrado",
+                                                    Toast.LENGTH_SHORT
+                                                ).show()
+                                                cargarWorkoutsCompletados()
+                                            }
+                                        }
+                                    }
+                                }
+                                .setNegativeButton("Cancelar", null)
+                                .show()
+                        },
+                        onItemClick = { workout ->
+                            val intent = Intent(
+                                this@Workouts,
+                                WorkoutDetail::class.java
+                            ).apply {
+                                putExtra("idUser", idUser)
+                                putExtra("idWorkout", workout.idWorkout)
+                                putExtra("workoutName", workout.title)
+                                putExtra("tipoUsuario", tipoUsuario)
+                            }
+                            startActivity(intent)
+                        }
+                    )
+
+                    recyclerView.adapter = adapter
+                }
+            }
+        }
 
         // Filtro Workouts - Listeners para botones "Todos" y "completados"
         val toggleButtonAll = findViewById<ToggleButton>(R.id.toggleButton_all)
@@ -197,7 +299,10 @@ class Workouts : AppCompatActivity() {
         toggleButtonCompleted.setOnCheckedChangeListener { _, isChecked ->
             if (isChecked) {
                 toggleButtonAll.isChecked = false
-                // Acción al activar "Completados"
+                cargarWorkoutsCompletados()
+            } else {
+                toggleButtonAll.isChecked = true
+                cargarWorkouts()
             }
         }
 
@@ -229,8 +334,8 @@ class Workouts : AppCompatActivity() {
 
         // FOOTER
         val footer = findViewById<View>(R.id.footer)
-        val btnNavWorkout = footer.findViewById<android.widget.ImageButton>(R.id.btnNavWorkout)
-        val btnNavProfile = footer.findViewById<android.widget.ImageButton>(R.id.btnNavProfile)
+        val btnNavWorkout = footer.findViewById<ImageButton>(R.id.btnNavWorkout)
+        val btnNavProfile = footer.findViewById<ImageButton>(R.id.btnNavProfile)
 
         btnNavWorkout.setOnClickListener {
             Toast.makeText(this, "Ya estás en Workouts", Toast.LENGTH_SHORT).show()
