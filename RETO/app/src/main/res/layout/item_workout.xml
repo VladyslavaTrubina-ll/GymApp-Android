@@ -42,6 +42,17 @@
             app:layout_constraintStart_toEndOf="@+id/workoutIcon"
             app:layout_constraintTop_toTopOf="parent" />
 
+        <TextView
+            android:id="@+id/workoutStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Pendiente"
+            android:textColor="@android:color/darker_gray"
+            android:textSize="13sp"
+            app:layout_constraintStart_toStartOf="@id/workoutTitle"
+            app:layout_constraintTop_toBottomOf="@id/workoutTitle" />
+
         <!-- Nivel del Workout (primero) -->
         <TextView
             android:id="@+id/workoutLevel"
